@@ -1,0 +1,501 @@
+source,raw_text,customer_name,account_tier,annual_contract_value
+"Email","Add single sign-on (SSO) support via Okta","Acme Corp","Enterprise",620000
+"Jira","Add single sign-on (SSO) support via Azure AD","Globex Industries","Enterprise",540000
+"Support","Add single sign-on (SSO) support via Google Workspace","Initech Solutions","Enterprise",480000
+"Sales","Add single sign-on (SSO) support via OneLogin","Umbrella Analytics","Enterprise",710000
+"UAT","Add two-factor authentication via SMS","Stark Dynamics","Enterprise",895000
+"Email","Add two-factor authentication via authenticator app","Wayne Technologies","Enterprise",750000
+"Jira","Support hardware security keys (YubiKey) for login","Hooli Systems","Enterprise",430000
+"Support","Add configurable password expiration policy","Soylent Corp","Enterprise",390000
+"Sales","Add configurable session timeout settings","Massive Dynamic","Enterprise",660000
+"UAT","Add IP address allowlisting for account access","Aperture Labs","Enterprise",520000
+"Email","Add detailed audit log for admin actions","Cyberdyne Systems","Enterprise",810000
+"Jira","Add role-based access control with custom roles","Northwind Traders","Mid-Market",45000
+"Support","Support SCIM user provisioning for enterprise accounts","Contoso Retail","Mid-Market",38000
+"Sales","Add biometric login (Face ID / fingerprint) on mobile app","Fabrikam Devices","Mid-Market",52000
+"UAT","Add CAPTCHA to the login page to prevent bot attacks","Tailspin Toys","Mid-Market",21000
+"Email","Add configurable account lockout after failed login attempts","Adventure Works","Mid-Market",33000
+"Jira","Support passwordless login via magic link email","Blue Yonder Freight","Mid-Market",47000
+"Support","Remove security questions as a password recovery option","Wide World Importers","Mid-Market",29000
+"Sales","Add end-to-end encryption for file attachments","Proseware Inc","Mid-Market",41000
+"UAT","Add self-service GDPR data deletion request tool","Lakeshore Studio","Mid-Market",19000
+"Email","Add downloadable SOC 2 compliance report for enterprise customers","Coho Vineyard","Mid-Market",26000
+"Jira","Add API key rotation and expiration settings","Oscorp Technologies","Mid-Market",58000
+"Support","Add OAuth connected-app permission review screen","Wonka Industries","Mid-Market",36000
+"Sales","Add alerts for suspicious login attempts from new locations","Bluth Company","Free Tier",0
+"UAT","Add device management to view and revoke active sessions","Pied Piper","Free Tier",0
+"Email","Support SAML-based single sign-on","Dunder Mifflin","Free Tier",0
+"Jira","Add LDAP integration for on-premise directory sync","Vandelay Industries","Free Tier",0
+"Support","Add configurable password complexity requirements","Gringotts Digital","Free Tier",0
+"Sales","Add option to require re-authentication for sensitive actions","Prestige Worldwide","Free Tier",0
+"UAT","Add audit trail for permission and role changes","LexCorp Solutions","Free Tier",0
+"Email","Add IP-based geofencing to restrict login by region","Acme Corp","Enterprise",620000
+"Jira","Support Active Directory group-based role mapping","Globex Industries","Enterprise",540000
+"Support","Add security notification when a new device logs in","Initech Solutions","Enterprise",480000
+"Sales","Add option to enforce SSO-only login for a domain","Umbrella Analytics","Enterprise",710000
+"UAT","Add automatic session logout after prolonged inactivity","Stark Dynamics","Enterprise",895000
+"Email","Add a dark mode option to the web app","Wayne Technologies","Enterprise",750000
+"Jira","Add a dark mode option to the mobile app","Hooli Systems","Enterprise",430000
+"Support","Add support for custom brand colors and logo","Soylent Corp","Enterprise",390000
+"Sales","Add adjustable font size for better readability","Massive Dynamic","Enterprise",660000
+"UAT","Add drag-and-drop widgets on the dashboard","Aperture Labs","Enterprise",520000
+"Email","Add a collapsible sidebar to maximize screen space","Cyberdyne Systems","Enterprise",810000
+"Jira","Allow users to customize which table columns are visible","Northwind Traders","Mid-Market",45000
+"Support","Add support for saving custom filtered views","Contoso Retail","Mid-Market",38000
+"Sales","Add keyboard shortcuts for common actions","Fabrikam Devices","Mid-Market",52000
+"UAT","Add right-to-left layout support for Arabic and Hebrew","Tailspin Toys","Mid-Market",21000
+"Email","Add a high-contrast accessibility theme","Adventure Works","Mid-Market",33000
+"Jira","Make table headers sticky when scrolling long lists","Blue Yonder Freight","Mid-Market",47000
+"Support","Add inline editing for table cells","Wide World Importers","Mid-Market",29000
+"Sales","Add a bulk actions toolbar for selected records","Proseware Inc","Mid-Market",41000
+"UAT","Allow each user role to set a different default home page","Lakeshore Studio","Mid-Market",19000
+"Email","Allow dashboard widgets to be resized","Coho Vineyard","Mid-Market",26000
+"Jira","Allow the onboarding checklist to be customized per team","Oscorp Technologies","Mid-Market",58000
+"Support","Add a toggle to show or hide contextual help tooltips","Wonka Industries","Mid-Market",36000
+"Sales","Add breadcrumb navigation for nested pages","Bluth Company","Free Tier",0
+"UAT","Add a favorites or pinned items section","Pied Piper","Free Tier",0
+"Email","Add a compact density option for tables","Dunder Mifflin","Free Tier",0
+"Jira","Add customizable dashboard layouts per user","Vandelay Industries","Free Tier",0
+"Support","Add a full-screen mode for reports and charts","Gringotts Digital","Free Tier",0
+"Sales","Add drag-and-drop reordering of navigation menu items","Prestige Worldwide","Free Tier",0
+"UAT","Add support for custom CSS on client portals","LexCorp Solutions","Free Tier",0
+"Email","Add an undo option after bulk delete actions","Acme Corp","Enterprise",620000
+"Jira","Add a quick-switch shortcut between recently viewed records","Globex Industries","Enterprise",540000
+"Support","Add a split-screen view for comparing two records","Initech Solutions","Enterprise",480000
+"Sales","Add customizable email notification templates","Umbrella Analytics","Enterprise",710000
+"UAT","Add a recently viewed history panel","Stark Dynamics","Enterprise",895000
+"Email","Add color-coded status labels that admins can customize","Wayne Technologies","Enterprise",750000
+"Jira","Add a zoom control for dense data tables","Hooli Systems","Enterprise",430000
+"Support","Add drag-and-drop file attachment directly onto a record","Soylent Corp","Enterprise",390000
+"Sales","Add a global search bar accessible from any page","Massive Dynamic","Enterprise",660000
+"UAT","Add the ability to rename custom fields without losing data","Aperture Labs","Enterprise",520000
+"Email","Add the ability to export reports to PDF","Cyberdyne Systems","Enterprise",810000
+"Jira","Add the ability to export reports to Excel","Northwind Traders","Mid-Market",45000
+"Support","Add scheduled email delivery for recurring reports","Contoso Retail","Mid-Market",38000
+"Sales","Add a custom report builder with drag-and-drop fields","Fabrikam Devices","Mid-Market",52000
+"UAT","Add real-time auto-refresh for dashboard widgets","Tailspin Toys","Mid-Market",21000
+"Email","Add cohort analysis for user retention","Adventure Works","Mid-Market",33000
+"Jira","Add funnel visualization for conversion tracking","Blue Yonder Freight","Mid-Market",47000
+"Support","Add revenue forecasting based on pipeline data","Wide World Importers","Mid-Market",29000
+"Sales","Add custom KPI widgets to the dashboard","Proseware Inc","Mid-Market",41000
+"UAT","Add drill-down capability on summary charts","Lakeshore Studio","Mid-Market",19000
+"Email","Add period-over-period comparison views","Coho Vineyard","Mid-Market",26000
+"Jira","Add the ability to export report data via API","Oscorp Technologies","Mid-Market",58000
+"Support","Add shareable public links for reports","Wonka Industries","Mid-Market",36000
+"Sales","Add white-labeled reports for client-facing use","Bluth Company","Free Tier",0
+"UAT","Add the ability to annotate charts with notes","Pied Piper","Free Tier",0
+"Email","Add export to Google Sheets","Dunder Mifflin","Free Tier",0
+"Jira","Add a library of prebuilt report templates","Vandelay Industries","Free Tier",0
+"Support","Add anomaly detection alerts for unusual metric changes","Gringotts Digital","Free Tier",0
+"Sales","Add benchmarking against industry averages","Prestige Worldwide","Free Tier",0
+"UAT","Add a print-friendly layout for reports","LexCorp Solutions","Free Tier",0
+"Email","Add support for custom date range comparisons","Acme Corp","Enterprise",620000
+"Jira","Add the ability to combine multiple metrics in one chart","Globex Industries","Enterprise",540000
+"Support","Add a rolling 12-month trend view","Initech Solutions","Enterprise",480000
+"Sales","Add export of raw data behind any chart","Umbrella Analytics","Enterprise",710000
+"UAT","Add the ability to embed reports in external dashboards","Stark Dynamics","Enterprise",895000
+"Email","Add role-based report visibility restrictions","Wayne Technologies","Enterprise",750000
+"Jira","Add a weekly digest email summarizing key metrics","Hooli Systems","Enterprise",430000
+"Support","Add the ability to duplicate an existing report as a starting point","Soylent Corp","Enterprise",390000
+"Sales","Add support for calculated formula fields in reports","Massive Dynamic","Enterprise",660000
+"UAT","Add cross-filtering between multiple charts on one dashboard","Aperture Labs","Enterprise",520000
+"Email","Add the ability to set alert thresholds on specific metrics","Cyberdyne Systems","Enterprise",810000
+"Jira","Add a report scheduling calendar view","Northwind Traders","Mid-Market",45000
+"Support","Add support for stacked bar chart visualizations","Contoso Retail","Mid-Market",38000
+"Sales","Add geographic map-based visualization of customer data","Fabrikam Devices","Mid-Market",52000
+"UAT","Add the ability to compare performance across teams","Tailspin Toys","Mid-Market",21000
+"Email","Add export to CSV with customizable column selection","Adventure Works","Mid-Market",33000
+"Jira","Add support for cumulative running total charts","Blue Yonder Freight","Mid-Market",47000
+"Support","Add a report version history with rollback","Wide World Importers","Mid-Market",29000
+"Sales","Add the ability to favorite frequently used reports","Proseware Inc","Mid-Market",41000
+"UAT","Add drill-through from a chart directly to the underlying records","Lakeshore Studio","Mid-Market",19000
+"Email","Add support for currency conversion in financial reports","Coho Vineyard","Mid-Market",26000
+"Jira","Add a report usage log showing who viewed what","Oscorp Technologies","Mid-Market",58000
+"Support","Add the ability to set a default report for each dashboard","Wonka Industries","Mid-Market",36000
+"Sales","Add customizable color palettes for chart series","Bluth Company","Free Tier",0
+"UAT","Add support for scatter plot visualizations","Pied Piper","Free Tier",0
+"Email","Add native integration with Salesforce","Dunder Mifflin","Free Tier",0
+"Jira","Add native integration with HubSpot","Vandelay Industries","Free Tier",0
+"Support","Add Slack notifications for key events","Gringotts Digital","Free Tier",0
+"Sales","Add Microsoft Teams integration for alerts","Prestige Worldwide","Free Tier",0
+"UAT","Add Zapier triggers and actions","LexCorp Solutions","Free Tier",0
+"Email","Add two-way sync with Google Calendar","Acme Corp","Enterprise",620000
+"Jira","Add two-way sync with Outlook Calendar","Globex Industries","Enterprise",540000
+"Support","Add integration with Zendesk for support ticket sync","Initech Solutions","Enterprise",480000
+"Sales","Add the ability to link records to Jira issues","Umbrella Analytics","Enterprise",710000
+"UAT","Add integration with QuickBooks for accounting sync","Stark Dynamics","Enterprise",895000
+"Email","Add Stripe payment integration","Wayne Technologies","Enterprise",750000
+"Jira","Add PayPal as a payment option","Hooli Systems","Enterprise",430000
+"Support","Add Shopify integration for order data sync","Soylent Corp","Enterprise",390000
+"Sales","Add Mailchimp integration for email campaign sync","Massive Dynamic","Enterprise",660000
+"UAT","Add Twilio integration for SMS notifications","Aperture Labs","Enterprise",520000
+"Email","Add outbound webhooks for custom event triggers","Cyberdyne Systems","Enterprise",810000
+"Jira","Add an increased API rate limit for enterprise plans","Northwind Traders","Mid-Market",45000
+"Support","Add GraphQL API support alongside REST","Contoso Retail","Mid-Market",38000
+"Sales","Add a native iOS and Android SDK for developers","Fabrikam Devices","Mid-Market",52000
+"UAT","Add Segment integration for analytics event forwarding","Tailspin Toys","Mid-Market",21000
+"Email","Add DocuSign integration for e-signature workflows","Adventure Works","Mid-Market",33000
+"Jira","Add the ability to attach files directly from Google Drive","Blue Yonder Freight","Mid-Market",47000
+"Support","Add Dropbox integration for file attachments","Wide World Importers","Mid-Market",29000
+"Sales","Add integration with Okta for enterprise SSO","Proseware Inc","Mid-Market",41000
+"UAT","Add Snowflake data warehouse export","Lakeshore Studio","Mid-Market",19000
+"Email","Add a native Tableau connector","Coho Vineyard","Mid-Market",26000
+"Jira","Add a native Power BI connector","Oscorp Technologies","Mid-Market",58000
+"Support","Add scheduled export to Amazon S3","Wonka Industries","Mid-Market",36000
+"Sales","Add WhatsApp messaging integration via Twilio","Bluth Company","Free Tier",0
+"UAT","Add integration with NetSuite for financial data sync","Pied Piper","Free Tier",0
+"Email","Add integration with Xero accounting software","Dunder Mifflin","Free Tier",0
+"Jira","Add a Chrome browser extension for quick data entry","Vandelay Industries","Free Tier",0
+"Support","Add integration with Calendly for meeting scheduling","Gringotts Digital","Free Tier",0
+"Sales","Add integration with Asana for task sync","Prestige Worldwide","Free Tier",0
+"UAT","Add integration with Trello for board sync","LexCorp Solutions","Free Tier",0
+"Email","Add integration with Monday.com","Acme Corp","Enterprise",620000
+"Jira","Add integration with Intercom for customer messaging","Globex Industries","Enterprise",540000
+"Support","Add integration with Freshdesk for support tickets","Initech Solutions","Enterprise",480000
+"Sales","Add integration with Google Analytics for traffic data","Umbrella Analytics","Enterprise",710000
+"UAT","Add integration with Amplitude for product analytics","Stark Dynamics","Enterprise",895000
+"Email","Add integration with Mixpanel for event tracking","Wayne Technologies","Enterprise",750000
+"Jira","Add integration with Looker for BI dashboards","Hooli Systems","Enterprise",430000
+"Support","Add integration with Workday for HR data sync","Soylent Corp","Enterprise",390000
+"Sales","Add integration with BambooHR","Massive Dynamic","Enterprise",660000
+"UAT","Add integration with GitHub for issue linking","Aperture Labs","Enterprise",520000
+"Email","Add integration with GitLab for issue linking","Cyberdyne Systems","Enterprise",810000
+"Jira","Add integration with PagerDuty for incident alerts","Northwind Traders","Mid-Market",45000
+"Support","Add integration with Datadog for monitoring alerts","Contoso Retail","Mid-Market",38000
+"Sales","Add integration with Marketo for marketing automation","Fabrikam Devices","Mid-Market",52000
+"UAT","Add integration with Pipedrive for CRM sync","Tailspin Toys","Mid-Market",21000
+"Email","Add multi-step approval workflows for expense reports","Adventure Works","Mid-Market",33000
+"Jira","Add custom automation rules using if-this-then-that logic","Blue Yonder Freight","Mid-Market",47000
+"Support","Add automatic task assignment rules based on workload","Wide World Importers","Mid-Market",29000
+"Sales","Add SLA-based escalation rules for overdue tickets","Proseware Inc","Mid-Market",41000
+"UAT","Add recurring task scheduling","Lakeshore Studio","Mid-Market",19000
+"Email","Add automated email templates for common replies","Coho Vineyard","Mid-Market",26000
+"Jira","Add custom triggers that fire when a status changes","Oscorp Technologies","Mid-Market",58000
+"Support","Add the ability to bulk update records via automation","Wonka Industries","Mid-Market",36000
+"Sales","Add conditional logic to forms based on previous answers","Bluth Company","Free Tier",0
+"UAT","Add round-robin auto-assignment of new leads","Pied Piper","Free Tier",0
+"Email","Add reminder notifications before a task's due date","Dunder Mifflin","Free Tier",0
+"Jira","Add version history and audit trail for automation rules","Vandelay Industries","Free Tier",0
+"Support","Add support for multiple sequential approvers on one workflow","Gringotts Digital","Free Tier",0
+"Sales","Add automatic reassignment when a user is out of office","Prestige Worldwide","Free Tier",0
+"UAT","Add duplicate record detection on creation","LexCorp Solutions","Free Tier",0
+"Email","Add a tool to merge duplicate customer records","Acme Corp","Enterprise",620000
+"Jira","Add custom validation rules for required fields","Globex Industries","Enterprise",540000
+"Support","Add a multi-step onboarding automation for new accounts","Initech Solutions","Enterprise",480000
+"Sales","Add webhook-triggered automation workflows","Umbrella Analytics","Enterprise",710000
+"UAT","Add snooze and follow-up reminder actions","Stark Dynamics","Enterprise",895000
+"Email","Add the ability to clone an existing automation rule","Wayne Technologies","Enterprise",750000
+"Jira","Add a visual workflow builder with drag-and-drop steps","Hooli Systems","Enterprise",430000
+"Support","Add conditional branching in automation workflows","Soylent Corp","Enterprise",390000
+"Sales","Add scheduled automation runs on a recurring basis","Massive Dynamic","Enterprise",660000
+"UAT","Add the ability to pause and resume active workflows","Aperture Labs","Enterprise",520000
+"Email","Add automatic tagging of records based on rules","Cyberdyne Systems","Enterprise",810000
+"Jira","Add a workflow testing simulation mode before going live","Northwind Traders","Mid-Market",45000
+"Support","Add the ability to set automation rule priority order","Contoso Retail","Mid-Market",38000
+"Sales","Add notifications when an automation rule fails","Fabrikam Devices","Mid-Market",52000
+"UAT","Add the ability to trigger automations from incoming emails","Tailspin Toys","Mid-Market",21000
+"Email","Add automatic archiving of inactive records after a set number of days","Adventure Works","Mid-Market",33000
+"Jira","Add approval workflow delegation when an approver is unavailable","Blue Yonder Freight","Mid-Market",47000
+"Support","Add a rules engine for routing support tickets by topic","Wide World Importers","Mid-Market",29000
+"Sales","Add the ability to auto-assign tickets based on customer tier","Proseware Inc","Mid-Market",41000
+"UAT","Add scheduled data cleanup automation","Lakeshore Studio","Mid-Market",19000
+"Email","Add the ability to require manager approval for discounts over a threshold","Coho Vineyard","Mid-Market",26000
+"Jira","Add auto-escalation when a ticket sits unassigned too long","Oscorp Technologies","Mid-Market",58000
+"Support","Add a workflow step that sends a Slack message on completion","Wonka Industries","Mid-Market",36000
+"Sales","Add the ability to set automation cooldown periods","Bluth Company","Free Tier",0
+"UAT","Add bulk approval actions for pending requests","Pied Piper","Free Tier",0
+"Email","Add the ability to schedule automations to run at specific times","Dunder Mifflin","Free Tier",0
+"Jira","Add conditional field visibility based on record type","Vandelay Industries","Free Tier",0
+"Support","Add the ability to trigger automations from calendar events","Gringotts Digital","Free Tier",0
+"Sales","Add an approval workflow for new vendor onboarding","Prestige Worldwide","Free Tier",0
+"UAT","Add the ability to auto-close resolved tickets after inactivity","LexCorp Solutions","Free Tier",0
+"Email","Add support for multi-currency billing","Acme Corp","Enterprise",620000
+"Jira","Add support for recurring invoices","Globex Industries","Enterprise",540000
+"Support","Add prorated billing for mid-cycle plan changes","Initech Solutions","Enterprise",480000
+"Sales","Add usage-based billing tiers","Umbrella Analytics","Enterprise",710000
+"UAT","Add customizable invoice branding","Stark Dynamics","Enterprise",895000
+"Email","Add automatic tax calculation by region for VAT and GST","Wayne Technologies","Enterprise",750000
+"Jira","Add automatic retry logic for failed card payments","Hooli Systems","Enterprise",430000
+"Support","Add support for ACH bank transfer payments","Soylent Corp","Enterprise",390000
+"Sales","Add downloadable PDF invoices","Massive Dynamic","Enterprise",660000
+"UAT","Add a configurable dunning email sequence for overdue invoices","Aperture Labs","Enterprise",520000
+"Email","Add self-service plan upgrade and downgrade","Cyberdyne Systems","Enterprise",810000
+"Jira","Add the ability to issue credit notes","Northwind Traders","Mid-Market",45000
+"Support","Add support for multi-entity billing across subsidiaries","Contoso Retail","Mid-Market",38000
+"Sales","Add support for purchase orders","Fabrikam Devices","Mid-Market",52000
+"UAT","Add a toggle between annual and monthly billing","Tailspin Toys","Mid-Market",21000
+"Email","Add a self-service refund request form","Adventure Works","Mid-Market",33000
+"Jira","Add exportable billing history","Blue Yonder Freight","Mid-Market",47000
+"Support","Add tax-exempt customer flagging","Wide World Importers","Mid-Market",29000
+"Sales","Add line-item discounts on invoices","Proseware Inc","Mid-Market",41000
+"UAT","Add self-service payment method updates","Lakeshore Studio","Mid-Market",19000
+"Email","Add support for split payments across multiple cards","Coho Vineyard","Mid-Market",26000
+"Jira","Add automatic currency conversion at checkout","Oscorp Technologies","Mid-Market",58000
+"Support","Add invoice consolidation for accounts with multiple subscriptions","Wonka Industries","Mid-Market",36000
+"Sales","Add a billing contact separate from the account admin","Bluth Company","Free Tier",0
+"UAT","Add support for coupon and promo codes","Pied Piper","Free Tier",0
+"Email","Add usage alerts before hitting a billing tier limit","Dunder Mifflin","Free Tier",0
+"Jira","Add the ability to pause a subscription temporarily","Vandelay Industries","Free Tier",0
+"Support","Add a detailed billing audit log","Gringotts Digital","Free Tier",0
+"Sales","Add support for wire transfer payments for large invoices","Prestige Worldwide","Free Tier",0
+"UAT","Add automatic invoice numbering customization","LexCorp Solutions","Free Tier",0
+"Email","Add the ability to set a billing anniversary date","Acme Corp","Enterprise",620000
+"Jira","Add support for pre-paid credit balances","Globex Industries","Enterprise",540000
+"Support","Add multi-seat license management for billing","Initech Solutions","Enterprise",480000
+"Sales","Add the ability to export invoices in bulk","Umbrella Analytics","Enterprise",710000
+"UAT","Add a payment failure notification to the account admin","Stark Dynamics","Enterprise",895000
+"Email","Add offline mode to the mobile app","Wayne Technologies","Enterprise",750000
+"Jira","Add push notifications for important updates","Hooli Systems","Enterprise",430000
+"Support","Add biometric login for the mobile app","Soylent Corp","Enterprise",390000
+"Sales","Add a home screen widget showing key metrics","Massive Dynamic","Enterprise",660000
+"UAT","Add a tablet-optimized layout","Aperture Labs","Enterprise",520000
+"Email","Add camera-based document scanning","Cyberdyne Systems","Enterprise",810000
+"Jira","Add conflict resolution for offline data sync","Northwind Traders","Mid-Market",45000
+"Support","Add mobile-specific keyboard shortcuts","Contoso Retail","Mid-Market",38000
+"Sales","Add in-app chat support on mobile","Fabrikam Devices","Mid-Market",52000
+"UAT","Add deep linking support for mobile notifications","Tailspin Toys","Mid-Market",21000
+"Email","Add app badge counts for pending items","Adventure Works","Mid-Market",33000
+"Jira","Add quick action shortcuts from the home screen","Blue Yonder Freight","Mid-Market",47000
+"Support","Add background sync for the mobile app","Wide World Importers","Mid-Market",29000
+"Sales","Add a low-data mode for slow connections","Proseware Inc","Mid-Market",41000
+"UAT","Add the ability to upload photos directly from the camera roll","Lakeshore Studio","Mid-Market",19000
+"Email","Add swipe gestures for common actions","Coho Vineyard","Mid-Market",26000
+"Jira","Add mobile app single sign-on support","Oscorp Technologies","Mid-Market",58000
+"Support","Add biometric unlock for sensitive records","Wonka Industries","Mid-Market",36000
+"Sales","Add granular push notification preferences per category","Bluth Company","Free Tier",0
+"UAT","Add an offline-first mode for field sales reps","Pied Piper","Free Tier",0
+"Email","Add mobile app dark mode scheduling based on system settings","Dunder Mifflin","Free Tier",0
+"Jira","Add the ability to scan barcodes and QR codes within the app","Vandelay Industries","Free Tier",0
+"Support","Add mobile app support for Apple Watch notifications","Gringotts Digital","Free Tier",0
+"Sales","Add a mobile app widget for quick task creation","Prestige Worldwide","Free Tier",0
+"UAT","Add voice-to-text input for notes on mobile","LexCorp Solutions","Free Tier",0
+"Email","Add mobile app support for split-screen multitasking on tablets","Acme Corp","Enterprise",620000
+"Jira","Add the ability to sign documents directly within the mobile app","Globex Industries","Enterprise",540000
+"Support","Add mobile app support for Face ID re-authentication on app resume","Initech Solutions","Enterprise",480000
+"Sales","Add offline map caching for field service technicians","Umbrella Analytics","Enterprise",710000
+"UAT","Add a mobile app shake-to-report-a-bug feature","Stark Dynamics","Enterprise",895000
+"Email","Improve full-text search relevance ranking","Wayne Technologies","Enterprise",750000
+"Jira","Add search filters by custom date ranges","Hooli Systems","Enterprise",430000
+"Support","Add the ability to save frequent searches","Soylent Corp","Enterprise",390000
+"Sales","Add a global search across all modules","Massive Dynamic","Enterprise",660000
+"UAT","Add bulk export of records to CSV","Aperture Labs","Enterprise",520000
+"Email","Add a CSV bulk import tool with validation error preview","Cyberdyne Systems","Enterprise",810000
+"Jira","Add a data deduplication tool for customer records","Northwind Traders","Mid-Market",45000
+"Support","Add the ability to archive old records instead of deleting them","Contoso Retail","Mid-Market",38000
+"Sales","Add configurable data retention policies","Fabrikam Devices","Mid-Market",52000
+"UAT","Add support for custom fields on any record type","Tailspin Toys","Mid-Market",21000
+"Email","Add a tagging and labeling system for records","Adventure Works","Mid-Market",33000
+"Jira","Add an advanced filter builder with AND/OR logic","Blue Yonder Freight","Mid-Market",47000
+"Support","Add search autocomplete suggestions","Wide World Importers","Mid-Market",29000
+"Sales","Add a searchable history of past searches","Proseware Inc","Mid-Market",41000
+"UAT","Add the ability to export search results directly to CSV","Lakeshore Studio","Mid-Market",19000
+"Email","Add field-level permission controls","Coho Vineyard","Mid-Market",26000
+"Jira","Add support for creating fully custom object types","Oscorp Technologies","Mid-Market",58000
+"Support","Add a downloadable backup of account data","Wonka Industries","Mid-Market",36000
+"Sales","Add a self-service restore-from-backup option","Bluth Company","Free Tier",0
+"UAT","Add the ability to search within attached documents","Pied Piper","Free Tier",0
+"Email","Add fuzzy matching for typo-tolerant search","Dunder Mifflin","Free Tier",0
+"Jira","Add search result highlighting for matched terms","Vandelay Industries","Free Tier",0
+"Support","Add the ability to bulk delete records matching a filter","Gringotts Digital","Free Tier",0
+"Sales","Add a data import mapping tool for custom CSV formats","Prestige Worldwide","Free Tier",0
+"UAT","Add the ability to schedule recurring data exports","LexCorp Solutions","Free Tier",0
+"Email","Add a data lineage view showing where a field's value came from","Acme Corp","Enterprise",620000
+"Jira","Add support for hierarchical nested custom objects","Globex Industries","Enterprise",540000
+"Support","Add a trash or recycle bin for recently deleted records","Initech Solutions","Enterprise",480000
+"Sales","Add the ability to restore individually deleted records","Umbrella Analytics","Enterprise",710000
+"UAT","Add a data quality dashboard flagging incomplete records","Stark Dynamics","Enterprise",895000
+"Email","Add support for record merge with field-level conflict resolution","Wayne Technologies","Enterprise",750000
+"Jira","Add the ability to lock records from further edits","Hooli Systems","Enterprise",430000
+"Support","Add a change history log per record","Soylent Corp","Enterprise",390000
+"Sales","Add the ability to import data from a competitor's export format","Massive Dynamic","Enterprise",660000
+"UAT","Add the ability to set default values for custom fields","Aperture Labs","Enterprise",520000
+"Email","Add in-app commenting on records","Cyberdyne Systems","Enterprise",810000
+"Jira","Add @mention notifications in comments","Northwind Traders","Mid-Market",45000
+"Support","Add real-time co-editing of shared documents","Contoso Retail","Mid-Market",38000
+"Sales","Add version history for documents","Fabrikam Devices","Mid-Market",52000
+"UAT","Add shared team calendars","Tailspin Toys","Mid-Market",21000
+"Email","Add internal team chat and messaging","Adventure Works","Mid-Market",33000
+"Jira","Add an activity feed showing recent changes per record","Blue Yonder Freight","Mid-Market",47000
+"Support","Add the ability to share documents with external guests","Wide World Importers","Mid-Market",29000
+"Sales","Add the ability to resolve comment threads","Proseware Inc","Mid-Market",41000
+"UAT","Add a daily or weekly notification digest email","Lakeshore Studio","Mid-Market",19000
+"Email","Add read receipts on shared documents","Coho Vineyard","Mid-Market",26000
+"Jira","Add dedicated team workspaces or channels","Oscorp Technologies","Mid-Market",58000
+"Support","Add annotation tools for commenting directly on files","Wonka Industries","Mid-Market",36000
+"Sales","Add task delegation between team members","Bluth Company","Free Tier",0
+"UAT","Add meeting notes that link back to related records","Pied Piper","Free Tier",0
+"Email","Add presence indicators showing who's currently viewing a record","Dunder Mifflin","Free Tier",0
+"Jira","Add a collaborative whiteboard for brainstorming","Vandelay Industries","Free Tier",0
+"Support","Add a shared template library for the team","Gringotts Digital","Free Tier",0
+"Sales","Add guest access with limited permissions","Prestige Worldwide","Free Tier",0
+"UAT","Add native video call integration with Zoom","LexCorp Solutions","Free Tier",0
+"Email","Add native video call integration with Google Meet","Acme Corp","Enterprise",620000
+"Jira","Add the ability to co-assign a task to multiple people","Globex Industries","Enterprise",540000
+"Support","Add threaded replies within a comment","Initech Solutions","Enterprise",480000
+"Sales","Add emoji reactions on comments","Umbrella Analytics","Enterprise",710000
+"UAT","Add the ability to mention entire teams, not just individuals","Stark Dynamics","Enterprise",895000
+"Email","Add a shared document folder structure per project","Wayne Technologies","Enterprise",750000
+"Jira","Add the ability to schedule a message to send later","Hooli Systems","Enterprise",430000
+"Support","Add read and unread status tracking for team announcements","Soylent Corp","Enterprise",390000
+"Sales","Add a who's-out-of-office team status indicator","Massive Dynamic","Enterprise",660000
+"UAT","Add the ability to export a comment thread as a PDF","Aperture Labs","Enterprise",520000
+"Email","Add a Spanish language option for the UI","Cyberdyne Systems","Enterprise",810000
+"Jira","Add a French language option for the UI","Northwind Traders","Mid-Market",45000
+"Support","Add a German language option for the UI","Contoso Retail","Mid-Market",38000
+"Sales","Add a Japanese language option for the UI","Fabrikam Devices","Mid-Market",52000
+"UAT","Add a Portuguese language option for the UI","Tailspin Toys","Mid-Market",21000
+"Email","Add right-to-left layout support for Arabic","Adventure Works","Mid-Market",33000
+"Jira","Add right-to-left layout support for Hebrew","Blue Yonder Freight","Mid-Market",47000
+"Support","Add automatic currency localization based on region","Wide World Importers","Mid-Market",29000
+"Sales","Add automatic date and time format localization","Proseware Inc","Mid-Market",41000
+"UAT","Improve screen reader compatibility across all pages","Lakeshore Studio","Mid-Market",19000
+"Email","Add a high-contrast color mode for low-vision users","Coho Vineyard","Mid-Market",26000
+"Jira","Add adjustable font scaling for accessibility","Oscorp Technologies","Mid-Market",58000
+"Support","Add full keyboard-only navigation support","Wonka Industries","Mid-Market",36000
+"Sales","Add closed captions for in-app video tutorials","Bluth Company","Free Tier",0
+"UAT","Add translated versions of the help documentation","Pied Piper","Free Tier",0
+"Email","Add locale-specific tax rule handling","Dunder Mifflin","Free Tier",0
+"Jira","Add automatic timezone detection based on browser settings","Vandelay Industries","Free Tier",0
+"Support","Add multi-language support for outbound email templates","Gringotts Digital","Free Tier",0
+"Sales","Add descriptive alt text for all dashboard images and icons","Prestige Worldwide","Free Tier",0
+"UAT","Add a color-blind friendly chart color palette option","LexCorp Solutions","Free Tier",0
+"Email","Add a Simplified Chinese language option for the UI","Acme Corp","Enterprise",620000
+"Jira","Add a Korean language option for the UI","Globex Industries","Enterprise",540000
+"Support","Add support for right-to-left number formatting","Initech Solutions","Enterprise",480000
+"Sales","Add ARIA labels for improved screen reader navigation","Umbrella Analytics","Enterprise",710000
+"UAT","Add a text-to-speech option for reading out notifications","Stark Dynamics","Enterprise",895000
+"Email","Improve dashboard load time on accounts with large datasets","Wayne Technologies","Enterprise",750000
+"Jira","Reduce report generation time for large date ranges","Hooli Systems","Enterprise",430000
+"Support","Improve mobile app cold-start speed","Soylent Corp","Enterprise",390000
+"Sales","Improve handling of very large file uploads","Massive Dynamic","Enterprise",660000
+"UAT","Improve pagination performance for large record lists","Aperture Labs","Enterprise",520000
+"Email","Add caching for frequently accessed dashboard data","Cyberdyne Systems","Enterprise",810000
+"Jira","Reduce average API response latency","Northwind Traders","Mid-Market",45000
+"Support","Improve search performance on accounts with millions of records","Contoso Retail","Mid-Market",38000
+"Sales","Add visibility into background job queue status","Fabrikam Devices","Mid-Market",52000
+"UAT","Add a public status page showing system uptime","Tailspin Toys","Mid-Market",21000
+"Email","Add rate limit usage visibility in API response headers","Adventure Works","Mid-Market",33000
+"Jira","Add lazy loading for images in long list views","Blue Yonder Freight","Mid-Market",47000
+"Support","Optimize database queries powering the reporting module","Wide World Importers","Mid-Market",29000
+"Sales","Add a CDN for faster static asset delivery globally","Proseware Inc","Mid-Market",41000
+"UAT","Add graceful degradation for non-critical features during outages","Lakeshore Studio","Mid-Market",19000
+"Email","Reduce time to first byte on the main dashboard page","Coho Vineyard","Mid-Market",26000
+"Jira","Improve concurrent editing performance for large documents","Oscorp Technologies","Mid-Market",58000
+"Support","Add server-side pagination for the audit log","Wonka Industries","Mid-Market",36000
+"Sales","Reduce memory usage of the mobile app during long sessions","Bluth Company","Free Tier",0
+"UAT","Add automatic retry with backoff for failed background jobs","Pied Piper","Free Tier",0
+"Email","Improve bulk import processing speed for very large files","Dunder Mifflin","Free Tier",0
+"Jira","Add a performance mode that disables animations on low-end devices","Vandelay Industries","Free Tier",0
+"Support","Reduce the number of API calls needed to load the dashboard","Gringotts Digital","Free Tier",0
+"Sales","Add incremental data loading for infinite-scroll lists","Prestige Worldwide","Free Tier",0
+"UAT","Improve responsiveness of the app on slow internet connections","LexCorp Solutions","Free Tier",0
+"Email","Add custom user roles with granular permission sets","Acme Corp","Enterprise",620000
+"Jira","Add bulk user management tools for admins","Globex Industries","Enterprise",540000
+"Support","Add a self-service SSO configuration screen","Initech Solutions","Enterprise",480000
+"Sales","Add exportable audit logs for compliance reviews","Umbrella Analytics","Enterprise",710000
+"UAT","Add IP allowlist management in account settings","Stark Dynamics","Enterprise",895000
+"Email","Add per-user configurable notification preferences","Wayne Technologies","Enterprise",750000
+"Jira","Add organization-wide default settings for new users","Hooli Systems","Enterprise",430000
+"Support","Add an API key management dashboard","Soylent Corp","Enterprise",390000
+"Sales","Add a webhook management interface","Massive Dynamic","Enterprise",660000
+"UAT","Add configurable data retention settings per account","Aperture Labs","Enterprise",520000
+"Email","Add support for a custom email domain for outgoing emails","Cyberdyne Systems","Enterprise",810000
+"Jira","Add a white-labeled admin portal for reseller partners","Northwind Traders","Mid-Market",45000
+"Support","Add a user impersonation tool for support troubleshooting","Contoso Retail","Mid-Market",38000
+"Sales","Add the ability to force logout all active sessions","Fabrikam Devices","Mid-Market",52000
+"UAT","Add feature flag toggles that admins can control per account","Tailspin Toys","Mid-Market",21000
+"Email","Add tracking for custom terms-of-service acceptance","Adventure Works","Mid-Market",33000
+"Jira","Add a settings change history log","Blue Yonder Freight","Mid-Market",47000
+"Support","Add the ability to set organization-wide branding defaults","Wide World Importers","Mid-Market",29000
+"Sales","Add a dedicated sandbox environment for testing configuration changes","Proseware Inc","Mid-Market",41000
+"UAT","Add bulk role reassignment for departing employees","Lakeshore Studio","Mid-Market",19000
+"Email","Add configurable default time zone per organization","Coho Vineyard","Mid-Market",26000
+"Jira","Add the ability to restrict login to specific work hours","Oscorp Technologies","Mid-Market",58000
+"Support","Add a settings export and import tool for replicating configs across accounts","Wonka Industries","Mid-Market",36000
+"Sales","Add granular permission control over report visibility","Bluth Company","Free Tier",0
+"UAT","Add the ability to set a maximum number of concurrent sessions per user","Pied Piper","Free Tier",0
+"Email","Add an admin dashboard summarizing account health metrics","Dunder Mifflin","Free Tier",0
+"Jira","Add the ability to schedule maintenance mode banners","Vandelay Industries","Free Tier",0
+"Support","Add configurable password reset link expiration time","Gringotts Digital","Free Tier",0
+"Sales","Add the ability to disable specific integrations org-wide","Prestige Worldwide","Free Tier",0
+"UAT","Add a setting to require admin approval for new integrations","LexCorp Solutions","Free Tier",0
+"Email","Add an in-app help center with searchable articles","Acme Corp","Enterprise",620000
+"Jira","Add a live chat widget for customer support","Globex Industries","Enterprise",540000
+"Support","Add ticket status tracking visible to customers","Initech Solutions","Enterprise",480000
+"Sales","Add contextual knowledge base article suggestions","Umbrella Analytics","Enterprise",710000
+"UAT","Add a customer satisfaction survey after ticket resolution","Stark Dynamics","Enterprise",895000
+"Email","Add canned responses for support agents","Wayne Technologies","Enterprise",750000
+"Jira","Add automatic ticket priority assignment based on customer tier","Hooli Systems","Enterprise",430000
+"Support","Add quick macro actions for common agent tasks","Soylent Corp","Enterprise",390000
+"Sales","Add a customer self-service portal for account management","Massive Dynamic","Enterprise",660000
+"UAT","Add visibility into the support escalation path","Aperture Labs","Enterprise",520000
+"Email","Add an SLA countdown timer visible to support agents","Cyberdyne Systems","Enterprise",810000
+"Jira","Add the ability to merge duplicate support tickets","Northwind Traders","Mid-Market",45000
+"Support","Add internal notes on tickets that customers cannot see","Contoso Retail","Mid-Market",38000
+"Sales","Add a unified inbox combining email, chat, and social support","Fabrikam Devices","Mid-Market",52000
+"UAT","Add automatic workload balancing across support agents","Tailspin Toys","Mid-Market",21000
+"Email","Add a support ticket tagging system for categorization","Adventure Works","Mid-Market",33000
+"Jira","Add customer-facing status updates for known outages","Blue Yonder Freight","Mid-Market",47000
+"Support","Add the ability to schedule a callback with a support agent","Wide World Importers","Mid-Market",29000
+"Sales","Add a support agent performance dashboard","Proseware Inc","Mid-Market",41000
+"UAT","Add the ability for customers to attach screen recordings to tickets","Lakeshore Studio","Mid-Market",19000
+"Email","Add automatic language detection for incoming support tickets","Coho Vineyard","Mid-Market",26000
+"Jira","Add a support ticket reopening window after resolution","Oscorp Technologies","Mid-Market",58000
+"Support","Add customer sentiment scoring on support conversations","Wonka Industries","Mid-Market",36000
+"Sales","Add a support macro that auto-fills common troubleshooting steps","Bluth Company","Free Tier",0
+"UAT","Add the ability to convert a chat conversation into a ticket","Pied Piper","Free Tier",0
+"Email","Add an interactive product tour for new users","Dunder Mifflin","Free Tier",0
+"Jira","Add contextual tooltips highlighting key features","Vandelay Industries","Free Tier",0
+"Support","Add pre-loaded sample data for new accounts","Gringotts Digital","Free Tier",0
+"Sales","Add a guided setup wizard for initial configuration","Prestige Worldwide","Free Tier",0
+"UAT","Add short in-app video tutorials","LexCorp Solutions","Free Tier",0
+"Email","Add a checklist tracking onboarding completion","Acme Corp","Enterprise",620000
+"Jira","Add a template library for quick project starts","Globex Industries","Enterprise",540000
+"Support","Add role-based onboarding paths for different user types","Initech Solutions","Enterprise",480000
+"Sales","Add progress tracking visible during onboarding","Umbrella Analytics","Enterprise",710000
+"UAT","Add an in-app changelog for new releases","Stark Dynamics","Enterprise",895000
+"Email","Add a searchable help center","Wayne Technologies","Enterprise",750000
+"Jira","Add API documentation with copy-paste code samples","Hooli Systems","Enterprise",430000
+"Support","Add a sandbox test environment for new developers","Soylent Corp","Enterprise",390000
+"Sales","Add a migration tool for importing data from competitor products","Massive Dynamic","Enterprise",660000
+"UAT","Add personalized onboarding flows based on selected use case","Aperture Labs","Enterprise",520000
+"Email","Add an onboarding webinar signup within the app","Cyberdyne Systems","Enterprise",810000
+"Jira","Add a getting-started email drip sequence for new signups","Northwind Traders","Mid-Market",45000
+"Support","Add in-app surveys to collect onboarding feedback","Contoso Retail","Mid-Market",38000
+"Sales","Add a resource center with downloadable templates and guides","Fabrikam Devices","Mid-Market",52000
+"UAT","Add a dedicated onboarding specialist contact for enterprise accounts","Tailspin Toys","Mid-Market",21000
+"Email","Add customizable notification preferences per event type","Adventure Works","Mid-Market",33000
+"Jira","Add a daily digest email summarizing all notifications","Blue Yonder Freight","Mid-Market",47000
+"Support","Add browser push notifications for real-time alerts","Wide World Importers","Mid-Market",29000
+"Sales","Add SMS alerts for critical account events","Proseware Inc","Mid-Market",41000
+"UAT","Add the ability to snooze notifications temporarily","Lakeshore Studio","Mid-Market",19000
+"Email","Add a notification center showing all past alerts in one place","Coho Vineyard","Mid-Market",26000
+"Jira","Add configurable quiet hours for notifications","Oscorp Technologies","Mid-Market",58000
+"Support","Add the ability to mute notifications for a specific record","Wonka Industries","Mid-Market",36000
+"Sales","Add escalating alert severity levels for info, warning, and critical events","Bluth Company","Free Tier",0
+"UAT","Add the ability to forward alerts to an external on-call system","Pied Piper","Free Tier",0
+"Email","Add notification grouping to reduce alert fatigue","Dunder Mifflin","Free Tier",0
+"Jira","Add a mark-all-as-read option for notifications","Vandelay Industries","Free Tier",0
+"Support","Add the ability to subscribe to notifications for a specific record","Gringotts Digital","Free Tier",0
+"Sales","Add configurable alert thresholds for usage limits","Prestige Worldwide","Free Tier",0
+"UAT","Add a notification preview before it's sent","LexCorp Solutions","Free Tier",0
+"Email","Add the ability to test a notification template before saving","Acme Corp","Enterprise",620000
+"Jira","Add role-based default notification settings","Globex Industries","Enterprise",540000
+"Support","Add the ability to unsubscribe from a specific notification type","Initech Solutions","Enterprise",480000
+"Sales","Add a notification retry mechanism for failed deliveries","Umbrella Analytics","Enterprise",710000
+"UAT","Add support for rich formatting in email notifications","Stark Dynamics","Enterprise",895000
+"Email","Add a notification snooze-until-tomorrow quick action","Wayne Technologies","Enterprise",750000
+"Jira","Add configurable escalation contacts for unacknowledged alerts","Hooli Systems","Enterprise",430000
+"Support","Add the ability to route alerts to different teams by category","Soylent Corp","Enterprise",390000
+"Sales","Add a weekly notification summary for less time-sensitive updates","Massive Dynamic","Enterprise",660000
+"UAT","Add sound customization for different notification types","Aperture Labs","Enterprise",520000
+"Email","Add a public API changelog for version updates","Cyberdyne Systems","Enterprise",810000
+"Jira","Add sandbox API credentials for testing without affecting live data","Northwind Traders","Mid-Market",45000
+"Support","Add rate limit headers in all API responses","Contoso Retail","Mid-Market",38000
+"Sales","Add pagination cursor support for large API result sets","Fabrikam Devices","Mid-Market",52000
+"UAT","Add bulk API endpoints for creating multiple records at once","Tailspin Toys","Mid-Market",21000
+"Email","Add API request logging visible to developers","Adventure Works","Mid-Market",33000
+"Jira","Add support for API idempotency keys","Blue Yonder Freight","Mid-Market",47000
+"Support","Add a Postman collection for the public API","Wide World Importers","Mid-Market",29000
+"Sales","Add OpenAPI and Swagger documentation","Proseware Inc","Mid-Market",41000
+"UAT","Add webhook signature verification for security","Lakeshore Studio","Mid-Market",19000

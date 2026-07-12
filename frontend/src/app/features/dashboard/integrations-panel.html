@@ -1,0 +1,222 @@
+<div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+  <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Import from Jira / Azure DevOps</h2>
+  <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+    Connect a project once, then sync to pull its issues/work items in as new requests - safe to run again, already-imported items are skipped.
+  </p>
+
+  @if (statusMessage()) {
+    <div
+      class="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
+    >
+      {{ statusMessage() }}
+    </div>
+  }
+  @if (errorMessage()) {
+    <div
+      class="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+    >
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    <!-- Jira -->
+    <div class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-700">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-slate-900 dark:text-white">Jira</span>
+        @if (jiraIntegration()) {
+          <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
+            >Connected</span
+          >
+        }
+      </div>
+
+      @if (jiraIntegration(); as integration) {
+        <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Project {{ integration.project_key }}</p>
+        <p class="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
+          @if (integration.last_synced_at) {
+            Last synced {{ integration.last_synced_at | date: 'medium' }}
+          } @else {
+            Never synced yet
+          }
+        </p>
+        <div class="mt-3 flex items-center gap-2">
+          <button
+            type="button"
+            [disabled]="syncingId() === integration.id"
+            (click)="sync(integration)"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            @if (syncingId() === integration.id) {
+              <svg viewBox="0 0 24 24" fill="none" class="h-3.5 w-3.5 animate-spin">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
+                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            }
+            Sync Now
+          </button>
+          <button
+            type="button"
+            (click)="disconnect(integration)"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+          >
+            Disconnect
+          </button>
+        </div>
+      } @else if (showJiraForm()) {
+        <div class="mt-3 space-y-2">
+          <input
+            type="text"
+            placeholder="Jira site URL"
+            [value]="jiraBaseUrl()"
+            (input)="jiraBaseUrl.set($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+          <input
+            type="email"
+            placeholder="Account email"
+            [value]="jiraEmail()"
+            (input)="jiraEmail.set($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+          <input
+            type="password"
+            placeholder="API token"
+            [value]="jiraApiToken()"
+            (input)="jiraApiToken.set($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+          <input
+            type="text"
+            placeholder="Project key, e.g. PROJ"
+            [value]="jiraProjectKey()"
+            (input)="jiraProjectKey.set($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+          <div class="flex items-center gap-2 pt-1">
+            <button
+              type="button"
+              [disabled]="connecting()"
+              (click)="connectJira()"
+              class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Connect
+            </button>
+            <button
+              type="button"
+              (click)="showJiraForm.set(false)"
+              class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      } @else {
+        <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Pull issues from a Jira project directly.</p>
+        <button
+          type="button"
+          (click)="showJiraForm.set(true)"
+          class="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+        >
+          Connect Jira
+        </button>
+      }
+    </div>
+
+    <!-- Azure DevOps -->
+    <div class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-700">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-slate-900 dark:text-white">Azure DevOps</span>
+        @if (adoIntegration()) {
+          <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
+            >Connected</span
+          >
+        }
+      </div>
+
+      @if (adoIntegration(); as integration) {
+        <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Project {{ integration.project_key }}</p>
+        <p class="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
+          @if (integration.last_synced_at) {
+            Last synced {{ integration.last_synced_at | date: 'medium' }}
+          } @else {
+            Never synced yet
+          }
+        </p>
+        <div class="mt-3 flex items-center gap-2">
+          <button
+            type="button"
+            [disabled]="syncingId() === integration.id"
+            (click)="sync(integration)"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            @if (syncingId() === integration.id) {
+              <svg viewBox="0 0 24 24" fill="none" class="h-3.5 w-3.5 animate-spin">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
+                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            }
+            Sync Now
+          </button>
+          <button
+            type="button"
+            (click)="disconnect(integration)"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+          >
+            Disconnect
+          </button>
+        </div>
+      } @else if (showAdoForm()) {
+        <div class="mt-3 space-y-2">
+          <input
+            type="text"
+            placeholder="Org URL, e.g. https://dev.azure.com/yourorg"
+            [value]="adoOrgUrl()"
+            (input)="adoOrgUrl.set($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+          <input
+            type="text"
+            placeholder="Project name"
+            [value]="adoProject()"
+            (input)="adoProject.set($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+          <input
+            type="password"
+            placeholder="Personal access token"
+            [value]="adoToken()"
+            (input)="adoToken.set($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+          <div class="flex items-center gap-2 pt-1">
+            <button
+              type="button"
+              [disabled]="connecting()"
+              (click)="connectAdo()"
+              class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Connect
+            </button>
+            <button
+              type="button"
+              (click)="showAdoForm.set(false)"
+              class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      } @else {
+        <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Pull work items from an Azure DevOps project directly.</p>
+        <button
+          type="button"
+          (click)="showAdoForm.set(true)"
+          class="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+        >
+          Connect Azure DevOps
+        </button>
+      }
+    </div>
+  </div>
+</div>

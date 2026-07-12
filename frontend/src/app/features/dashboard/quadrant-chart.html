@@ -1,0 +1,42 @@
+<svg viewBox="0 0 400 300" class="h-auto w-full">
+  <!-- quadrant backgrounds -->
+  <rect x="40" y="10" width="160" height="120" class="fill-emerald-50 dark:fill-emerald-500/5" />
+  <rect x="200" y="10" width="160" height="120" class="fill-indigo-50 dark:fill-indigo-500/5" />
+  <rect x="40" y="130" width="160" height="120" class="fill-slate-50 dark:fill-slate-500/5" />
+  <rect x="200" y="130" width="160" height="120" class="fill-rose-50 dark:fill-rose-500/5" />
+
+  <!-- divider lines -->
+  <line x1="200" y1="10" x2="200" y2="250" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="40" y1="130" x2="360" y2="130" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1" stroke-dasharray="4 4" />
+
+  <!-- quadrant labels -->
+  <text x="48" y="24" class="fill-emerald-700 dark:fill-emerald-400 text-[9px] font-semibold">Quick Wins</text>
+  <text x="330" y="24" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-400 text-[9px] font-semibold">Major Bets</text>
+  <text x="48" y="245" class="fill-slate-500 dark:fill-slate-400 text-[9px] font-semibold">Fill-ins</text>
+  <text x="330" y="245" text-anchor="end" class="fill-rose-700 dark:fill-rose-400 text-[9px] font-semibold">Thankless Tasks</text>
+
+  <!-- axis labels -->
+  <text x="200" y="270" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[9px]">Effort (Complexity) &#8594;</text>
+  <text x="14" y="130" text-anchor="middle" transform="rotate(-90 14 130)" class="fill-slate-500 dark:fill-slate-400 text-[9px]">Business Impact &#8594;</text>
+
+  <!-- bubbles: data space [0,100]x[0,100] mapped onto plot rect x:[40,360] y:[10,250] -->
+  @for (b of bubbles(); track b.feature.id) {
+    <circle
+      [attr.cx]="40 + (b.x / 100) * 320"
+      [attr.cy]="10 + (b.y / 100) * 240"
+      [attr.r]="b.r"
+      [attr.fill]="b.fill"
+      fill-opacity="0.75"
+      class="cursor-pointer stroke-white transition-opacity hover:opacity-100 dark:stroke-slate-900"
+      stroke-width="1.5"
+      (click)="onBubbleClick(b.feature.id)"
+    >
+      <title
+        >{{ b.feature.name }} — Impact {{ b.feature.business_impact_score }}, {{ b.feature.complexity }} effort, {{
+          b.feature.request_count
+        }}
+        requests</title
+      >
+    </circle>
+  }
+</svg>

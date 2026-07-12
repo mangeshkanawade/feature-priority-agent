@@ -1,0 +1,130 @@
+@if (authService.isAuthenticated()) {
+  <div class="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <header
+      class="sticky top-0 z-10 border-b border-slate-200/80 bg-white/80 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/80"
+    >
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-2.5">
+          <div
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm"
+          >
+            <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+              <path
+                d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <span class="font-semibold tracking-tight text-slate-900 dark:text-white">Feature Priority Agent</span>
+        </div>
+
+        <nav class="flex items-center gap-1 rounded-full bg-slate-100 p-1 dark:bg-slate-800/70">
+          <a
+            routerLink="/dashboard"
+            routerLinkActive="bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
+            class="rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            >Dashboard</a
+          >
+          <a
+            routerLink="/backlog"
+            routerLinkActive="bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
+            class="rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            >Backlog</a
+          >
+          <a
+            routerLink="/roadmap"
+            routerLinkActive="bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
+            class="rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            >Roadmap</a
+          >
+          <a
+            routerLink="/customers"
+            routerLinkActive="bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
+            class="rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            >Customers</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            routerLink="/about"
+            routerLinkActive="text-slate-900 dark:text-white"
+            aria-label="About this agent"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+              <path d="M12 11v5.5M12 8v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </a>
+
+          <a
+            routerLink="/help"
+            routerLinkActive="text-slate-900 dark:text-white"
+            aria-label="Help"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+              <path
+                d="M9.5 9a2.5 2.5 0 0 1 4.9.75c0 1.75-2.4 1.75-2.4 3.5"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+              <path d="M12 16.5v.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            (click)="themeService.toggle()"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          >
+            @if (themeService.theme() === 'dark') {
+              <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+                <path
+                  d="M12 3v1.5M12 19.5V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.5M19.5 12H21M4.9 19.1 6 18M18 6l1.1-1.1M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+                <path
+                  d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            }
+          </button>
+
+          <button
+            type="button"
+            (click)="authService.logout()"
+            aria-label="Log out"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+              <path
+                d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <router-outlet />
+    </main>
+  </div>
+} @else {
+  <router-outlet />
+}

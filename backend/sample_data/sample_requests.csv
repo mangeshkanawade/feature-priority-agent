@@ -1,0 +1,16 @@
+source,raw_text,customer_name,account_tier,annual_contract_value
+Email,Need dark mode ASAP!!,Company A,Enterprise,500000
+Jira,Please add Night Theme,Company B,Enterprise,300000
+Support,Dashboard is too bright,Company C,Mid-Market,20000
+Sales,Customer requested Black UI,Company A,Enterprise,500000
+UAT,Dark theme required,Company D,Free Tier,0
+Email,Need PDF Export,Company C,Mid-Market,20000
+Jira,Export Reports,Company C,Mid-Market,20000
+Support,Can we download as PDF?,Company D,Free Tier,0
+Sales,Customer wants to generate PDF,Company B,Enterprise,300000
+UAT,Save Report as PDF,Company A,Enterprise,500000
+Support,Login with Google please,Company C,Mid-Market,20000
+Jira,Invoice approval workflow is missing,Company A,Enterprise,500000
+Support,Dashboard is really slow to load,Company B,Enterprise,300000
+Sales,Customer needs multi-language support,Company A,Enterprise,500000
+Email,Would like offline mode for the mobile app,Company D,Free Tier,0

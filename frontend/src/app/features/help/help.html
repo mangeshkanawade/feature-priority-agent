@@ -1,0 +1,93 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Help</h1>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+      A quick walkthrough of how to use Feature Priority Agent, page by page.
+    </p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">1. Get feedback into the system</h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+      On the <span class="font-medium">Dashboard</span>, there are three ways to add feature requests:
+    </p>
+    <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+      <li class="flex gap-2">
+        <span class="mt-0.5 shrink-0 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-400"
+          >Load Sample Data</span
+        >
+        <span>Seeds a demo dataset so you can try the app immediately without your own data.</span>
+      </li>
+      <li class="flex gap-2">
+        <span class="mt-0.5 shrink-0 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-400"
+          >Upload File</span
+        >
+        <span
+          >Upload any text-based export from email, Jira, a support tool, or a spreadsheet - CSV, TXT (one request per
+          line), or JSON are all detected automatically from the file's content, regardless of its name or
+          extension.</span
+        >
+      </li>
+      <li class="flex gap-2">
+        <span class="mt-0.5 shrink-0 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-400"
+          >Log Feedback</span
+        >
+        <span>Type in a single request, or paste several at once (one per line) with an optional customer and source.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">2. Run the pipeline</h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+      Requests you add don't show up in the Backlog or Roadmap right away - they're just raw, unprocessed text until you
+      click <span class="font-medium">Run Pipeline</span>. When you run it, Claude:
+    </p>
+    <ol class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+      <li>1. Consolidates duplicate/differently-worded requests into one canonical feature.</li>
+      <li>2. Assesses business impact, customer sentiment, and implementation complexity for each feature.</li>
+      <li>3. Scores every feature with a transparent, reproducible formula.</li>
+      <li>4. Builds a sprint-by-sprint roadmap from the highest-priority features.</li>
+    </ol>
+    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+      If the Dashboard shows an amber banner saying requests haven't been processed yet, that's your cue to run the
+      pipeline again.
+    </p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">3. Review the Backlog</h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+      Every consolidated feature, ranked by priority score. Search or filter by category/complexity, sort by score,
+      requests, or ACV, and click a row to see Claude's full reasoning plus the original raw requests it was built
+      from. Change a feature's status directly from the dropdown in each row - marking something
+      <span class="font-medium">Shipped</span> records the delivery date automatically.
+    </p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">4. Review the Roadmap</h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+      The highest-priority features scheduled into sprints. Click a sprint to focus on it, filter by category,
+      complexity, or status, and see which channels (email, Jira, support, sales, UAT) each feature's requests came
+      from. Use <span class="font-medium">Export CSV</span> or <span class="font-medium">Export JSON</span> to hand the
+      plan off to Jira or Azure DevOps for import.
+    </p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">5. Manage Customers</h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+      Search, filter by tier, and click a row to edit a customer's name, tier, or annual contract value directly -
+      changes are reflected the next time you run the pipeline.
+    </p>
+  </div>
+
+  <div class="rounded-2xl border border-rose-200 bg-rose-50 p-5 dark:border-rose-500/30 dark:bg-rose-500/10">
+    <h2 class="text-sm font-semibold text-rose-800 dark:text-rose-300">Clear All Data</h2>
+    <p class="mt-1 text-sm text-rose-700 dark:text-rose-300">
+      Permanently deletes every request, feature, customer, and roadmap - useful for starting a fresh demo. Your login
+      is not affected. This cannot be undone, so the app asks you to confirm before it runs.
+    </p>
+  </div>
+</div>

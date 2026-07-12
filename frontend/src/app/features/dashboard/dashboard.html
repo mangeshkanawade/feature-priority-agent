@@ -1,0 +1,470 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+      @if (greetingName()) {
+        Welcome back, {{ greetingName() }}
+      } @else {
+        Dashboard
+      }
+    </h1>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+      See what customers are asking for, how Claude prioritized it, and what ships next.
+    </p>
+  </div>
+
+  @if (!pitchDismissed()) {
+    <div
+      class="relative rounded-xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white px-4 py-3 dark:border-violet-500/20 dark:from-violet-500/10 dark:to-slate-900"
+    >
+      <button
+        type="button"
+        (click)="dismissPitch()"
+        aria-label="Dismiss"
+        class="absolute right-2 top-2 rounded-full p-1 text-slate-400 hover:bg-white/60 hover:text-slate-600 dark:hover:bg-slate-800/60"
+      >
+        <svg viewBox="0 0 24 24" fill="none" class="h-3.5 w-3.5">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <p class="pr-6 text-sm font-semibold text-slate-900 dark:text-white">Most customer feedback goes unheard</p>
+      <p class="mt-1 pr-6 text-xs text-slate-600 dark:text-slate-300">
+        An estimated 80% of feature feedback across support, sales, and product channels is never
+        systematically analyzed before it could shape the roadmap.
+      </p>
+      <div class="mt-2 flex flex-wrap gap-x-2 gap-y-0.5 text-xs">
+        <span class="font-medium text-violet-700 dark:text-violet-400">+15% conversion lift</span>
+        <span class="text-slate-500 dark:text-slate-400">from AI-assisted roadmap reprioritization (case study)</span>
+      </div>
+      <div class="flex flex-wrap gap-x-2 gap-y-0.5 text-xs">
+        <span class="font-medium text-violet-700 dark:text-violet-400">25-30% efficiency gain</span>
+        <span class="text-slate-500 dark:text-slate-400">from AI adoption in product prioritization (industry research)</span>
+      </div>
+    </div>
+  }
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        (click)="loadSampleData()"
+        [disabled]="busy()"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+      >
+        Load Sample Data
+      </button>
+
+      <label
+        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+        [class.opacity-50]="busy()"
+        [class.cursor-not-allowed]="busy()"
+      >
+        Upload File
+        <input type="file" class="hidden" (change)="onFileSelected($event)" [disabled]="busy()" />
+      </label>
+
+      <button
+        type="button"
+        (click)="toggleAddForm()"
+        [disabled]="busy()"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+      >
+        Log Feedback
+      </button>
+
+      <button
+        type="button"
+        (click)="runPipeline()"
+        [disabled]="busy()"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        @if (busy()) {
+          <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 animate-spin">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
+            <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        }
+        Run Pipeline
+      </button>
+
+      <button
+        type="button"
+        (click)="clearAllData()"
+        [disabled]="busy()"
+        class="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm font-medium text-rose-700 shadow-sm transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20"
+      >
+        Clear All Data
+      </button>
+    </div>
+  </div>
+  <p class="-mt-2 text-xs text-slate-400 dark:text-slate-500">
+    Upload any text-based export - CSV, TXT, JSON, or similar - the format is detected automatically from its content.
+  </p>
+
+  <app-integrations-panel (imported)="refreshSummary()" />
+
+  @if (showAddForm()) {
+    <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex items-center gap-1 rounded-full bg-slate-100 p-1 dark:bg-slate-800/70" style="width: fit-content">
+        <button
+          type="button"
+          (click)="addMode.set('single')"
+          class="rounded-full px-3 py-1.5 text-sm font-medium transition-colors"
+          [class]="
+            addMode() === 'single'
+              ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400'
+          "
+        >
+          Single request
+        </button>
+        <button
+          type="button"
+          (click)="addMode.set('bulk')"
+          class="rounded-full px-3 py-1.5 text-sm font-medium transition-colors"
+          [class]="
+            addMode() === 'bulk'
+              ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400'
+          "
+        >
+          Bulk paste
+        </button>
+      </div>
+
+      @if (addMode() === 'single') {
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <select
+            [value]="sourceInput()"
+            (change)="sourceInput.set($any($event.target).value)"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <option>Manual Entry</option>
+            <option>Email</option>
+            <option>Jira</option>
+            <option>Support</option>
+            <option>Sales</option>
+            <option>UAT</option>
+          </select>
+          <input
+            type="text"
+            placeholder="Customer name (optional)"
+            [value]="customerNameInput()"
+            (input)="customerNameInput.set($any($event.target).value)"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+          <input
+            type="text"
+            placeholder="What's the request?"
+            [value]="rawTextInput()"
+            (input)="rawTextInput.set($any($event.target).value)"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:col-span-2"
+          />
+          <select
+            [value]="accountTierInput()"
+            (change)="accountTierInput.set($any($event.target).value)"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <option>Free Tier</option>
+            <option>Mid-Market</option>
+            <option>Enterprise</option>
+          </select>
+          <input
+            type="number"
+            placeholder="Annual contract value"
+            [value]="acvInput()"
+            (input)="acvInput.set($any($event.target).valueAsNumber || 0)"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          />
+        </div>
+        <button
+          type="button"
+          (click)="submitManualRequest()"
+          [disabled]="busy() || !rawTextInput().trim()"
+          class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Add Request
+        </button>
+      } @else {
+        <div class="mt-4 space-y-3">
+          <select
+            [value]="bulkSourceInput()"
+            (change)="bulkSourceInput.set($any($event.target).value)"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <option>Manual Entry</option>
+            <option>Email</option>
+            <option>Jira</option>
+            <option>Support</option>
+            <option>Sales</option>
+            <option>UAT</option>
+          </select>
+          <textarea
+            rows="5"
+            placeholder="One request per line..."
+            [value]="bulkText()"
+            (input)="bulkText.set($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          ></textarea>
+          <p class="text-xs text-slate-500 dark:text-slate-400">{{ bulkLineCount() }} request(s) detected</p>
+        </div>
+        <button
+          type="button"
+          (click)="submitBulkPaste()"
+          [disabled]="busy() || bulkLineCount() === 0"
+          class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Add {{ bulkLineCount() }} Request(s)
+        </button>
+      }
+    </div>
+  }
+
+  @if (currentStepIndex() >= 0 && currentStepIndex() < pipelineSteps.length) {
+    <div class="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 dark:border-indigo-500/30 dark:bg-indigo-500/10">
+      <ol class="space-y-1.5">
+        @for (step of pipelineSteps; track step; let i = $index) {
+          <li class="flex items-center gap-2 text-sm">
+            @if (i < currentStepIndex()) {
+              <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0 text-emerald-500">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="text-slate-500 line-through decoration-slate-300 dark:text-slate-400">{{ step }}</span>
+            } @else if (i === currentStepIndex()) {
+              <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0 animate-spin text-indigo-600">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
+                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span class="font-medium text-indigo-700 dark:text-indigo-300">{{ step }}</span>
+            } @else {
+              <span class="h-4 w-4 shrink-0 rounded-full border border-slate-300 dark:border-slate-600"></span>
+              <span class="text-slate-400 dark:text-slate-500">{{ step }}</span>
+            }
+          </li>
+        }
+      </ol>
+    </div>
+  }
+
+  @if (statusMessage()) {
+    <div
+      class="flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm"
+      [class]="
+        busy()
+          ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300'
+          : 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'
+      "
+    >
+      @if (busy()) {
+        <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0 animate-spin">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
+          <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0">
+          <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      }
+      <span>{{ statusMessage() }}</span>
+    </div>
+  }
+  @if (errorMessage()) {
+    <div
+      class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+    >
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!busy() && (summary()?.unprocessed_requests ?? 0) > 0) {
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
+    >
+      <span>
+        <span class="font-medium">{{ summary()!.unprocessed_requests }}</span>
+        request{{ summary()!.unprocessed_requests === 1 ? '' : 's' }} added since the last pipeline run -
+        it won't show up in the Backlog or Roadmap until you run the pipeline again.
+      </span>
+      <button
+        type="button"
+        (click)="runPipeline()"
+        class="shrink-0 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-amber-500"
+      >
+        Run Pipeline Now
+      </button>
+    </div>
+  }
+
+  @if (loadingSummary()) {
+    <div class="flex items-center justify-center rounded-xl border border-slate-200 bg-white py-24 dark:border-slate-800 dark:bg-slate-900">
+      <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6 animate-spin text-slate-400">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
+        <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+  } @else if (!hasRun()) {
+    <div
+      class="flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center dark:border-slate-700 dark:bg-slate-900"
+    >
+      <div
+        class="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400"
+      >
+        <svg viewBox="0 0 24 24" fill="none" class="h-7 w-7">
+          <path
+            d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <h2 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white">No data yet</h2>
+      <p class="mt-1.5 max-w-sm text-sm text-slate-500 dark:text-slate-400">
+        Load the sample feature requests or upload a CSV, then run the pipeline to see Claude
+        consolidate, score, and build a roadmap.
+      </p>
+    </div>
+  } @else {
+    <div
+      class="flex flex-col gap-3 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white px-5 py-4 dark:border-indigo-500/20 dark:from-indigo-500/10 dark:to-slate-900 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-400">Last pipeline run</p>
+        <p class="mt-0.5 text-sm font-medium text-slate-900 dark:text-white">{{ lastRunLabel() ?? 'Unknown time' }}</p>
+        @if (summary()!.roadmap_summary) {
+          <p class="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">{{ summary()!.roadmap_summary }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400">
+          <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+            <path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6" />
+            <path d="M4 9h16" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </div>
+        <p class="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">{{ summary()!.total_requests }}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Total Requests</p>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div
+          class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400"
+        >
+          <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+            <path d="M12 3 3 8l9 5 9-5-9-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M3 16l9 5 9-5M3 12l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p class="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">{{ summary()!.unique_features }}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Unique Features</p>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div
+          class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400"
+        >
+          <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+            <rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6" />
+            <path d="M5 16H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </div>
+        <p class="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">{{ summary()!.duplicate_requests }}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Duplicate Requests</p>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
+          <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+            <path
+              d="m12 3 2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <p class="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">{{ summary()!.high_priority_features }}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">High Priority</p>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div
+          class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"
+        >
+          <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+            <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p class="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">{{ summary()!.low_effort_high_value_features }}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Low Effort / High Value</p>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div
+          class="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400"
+        >
+          <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+            <path d="M4 21V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v16M12 21V9a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v12" stroke="currentColor" stroke-width="1.6" />
+            <path d="M7 8h1M7 11h1M7 14h1M15 12h1M15 15h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <p class="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">{{ summary()!.enterprise_requests }}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Enterprise Requests</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      @if (features().length > 0) {
+        <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-2">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Value vs. Effort</h2>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Bubble size = annual contract value at stake. Click a bubble to inspect it in the Backlog.
+          </p>
+          <div class="mx-auto mt-3 w-full max-w-md">
+            <app-quadrant-chart class="block w-full" [features]="features()" (bubbleClicked)="onBubbleClicked($event)" />
+          </div>
+        </div>
+      }
+
+      <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 lg:col-span-1">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Recommended Next Sprint</h2>
+          <a routerLink="/roadmap" class="text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">
+            Full Roadmap &rarr;
+          </a>
+        </div>
+        @if (summary()!.recommended_next_sprint.length > 0) {
+          <p class="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            Live from the Backlog - recalculated on every visit, so items drop off automatically once marked Shipped or
+            Won't Do.
+          </p>
+          <ul class="mt-3 space-y-2.5">
+            @for (item of summary()!.recommended_next_sprint; track item.id) {
+              <li
+                class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 -mx-2 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                (click)="onBubbleClicked(item.id)"
+              >
+                <div class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500"></span>
+                  {{ item.name }}
+                  @if (item.category) {
+                    <span class="rounded-full px-2 py-0.5 text-[11px] font-medium" [class]="categoryClasses(item.category)">
+                      {{ item.category }}
+                    </span>
+                  }
+                </div>
+                <span class="shrink-0 text-xs font-semibold" [class]="scoreTextClasses(item.priority_score)">
+                  {{ item.priority_score }}
+                </span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Run the pipeline to generate a roadmap.</p>
+        }
+      </div>
+    </div>
+  }
+</div>

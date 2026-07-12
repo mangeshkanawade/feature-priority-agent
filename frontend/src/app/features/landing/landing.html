@@ -1,0 +1,81 @@
+<div class="min-h-screen bg-slate-50 dark:bg-slate-950">
+  <header class="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 sm:px-6">
+    <div class="flex items-center gap-2.5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
+        <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+          <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor" />
+        </svg>
+      </div>
+      <span class="font-semibold tracking-tight text-slate-900 dark:text-white">Feature Priority Agent</span>
+    </div>
+    <a
+      routerLink="/login"
+      class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+      >Sign in</a
+    >
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+    <!-- Hero -->
+    <section class="pt-12 text-center sm:pt-20">
+      <h1 class="mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Turn scattered feedback into a prioritized roadmap
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-base text-slate-500 dark:text-slate-400">
+        Claude reads every request from every channel, consolidates the duplicates, and explains exactly what to build next - and why.
+      </p>
+      <a
+        routerLink="/login"
+        class="mt-8 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500"
+        >Get started</a
+      >
+    </section>
+
+    <!-- Problem statement -->
+    <section class="mt-20 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-8 text-center dark:border-violet-500/20 dark:from-violet-500/10 dark:to-slate-900">
+      <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Most customer feedback goes unheard</h2>
+      <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+        An estimated 80% of feature feedback across support, sales, and product channels is never systematically
+        analyzed before it could shape the roadmap.
+      </p>
+    </section>
+
+    <!-- Evidence stats -->
+    <section class="mt-8 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-slate-900">
+        <p class="text-3xl font-semibold text-indigo-600 dark:text-indigo-400">+15%</p>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">conversion lift from AI-assisted roadmap reprioritization (case study)</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-slate-900">
+        <p class="text-3xl font-semibold text-indigo-600 dark:text-indigo-400">25-30%</p>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">efficiency gain from AI adoption in product prioritization (industry research)</p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="mt-20">
+      <h2 class="text-center text-xl font-semibold text-slate-900 dark:text-white">How it works</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        @for (step of pipelineSteps; track step.title; let i = $index) {
+          <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <span
+              class="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400"
+              >{{ i + 1 }}</span
+            >
+            <h3 class="mt-3 text-sm font-semibold text-slate-900 dark:text-white">{{ step.title }}</h3>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ step.body }}</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="mt-20 text-center">
+      <a
+        routerLink="/login"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500"
+        >Sign in to get started</a
+      >
+    </section>
+  </main>
+</div>
