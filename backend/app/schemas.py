@@ -195,3 +195,31 @@ class IntegrationOut(BaseModel):
 class SyncResult(BaseModel):
     inserted: int
     skipped_duplicates: int
+
+
+class PipelineRunSummaryOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    run_at: datetime
+    total_requests: int
+    features_processed: int
+    roadmap_summary: str | None
+
+
+class FeatureSnapshotOut(BaseModel):
+    name: str
+    category: str | None
+    complexity: str | None
+    priority_score: float | None
+
+
+class PipelineRunDetailOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    run_at: datetime
+    total_requests: int
+    features_processed: int
+    roadmap_summary: str | None
+    feature_snapshot: list[FeatureSnapshotOut]

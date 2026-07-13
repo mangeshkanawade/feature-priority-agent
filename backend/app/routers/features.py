@@ -1,9 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import Feature, Status, utcnow
 from app.schemas import FeatureDetailOut, FeatureOut, FeatureStatusUpdate, PipelineRunResult
+from app.services import export as export_service
 from app.services.pipeline import run_pipeline
 
 router = APIRouter(prefix="/api/features", tags=["features"])
@@ -20,6 +22,25 @@ def trigger_pipeline(db: Session = Depends(get_db)):
     build the roadmap from whatever raw requests currently exist."""
     features = run_pipeline(db)
     return PipelineRunResult(features_processed=len(features), features=features)
+
+
+@router.get("/export/jira.csv")
+def export_backlog_jira_csv(db: Session = Depends(get_db)):
+    """Same Jira-import CSV as the Roadmap export, but for the whole Backlog -
+    not just the current roadmap's scheduled slice."""
+    features = db.query(Feature).order_by(Feature.priority_score.desc().nulls_last()).all()
+    csv_text = export_service.build_jira_csv_from_features(features)
+    return StreamingResponse(
+        iter([csv_text]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=backlog-jira-import.csv"},
+    )
+
+
+@router.get("/export/jira.json")
+def export_backlog_jira_json(db: Session = Depends(get_db)):
+    features = db.query(Feature).order_by(Feature.priority_score.desc().nulls_last()).all()
+    return export_service.build_export_json_from_features(features)
 
 
 @router.get("/{feature_id}", response_model=FeatureDetailOut)

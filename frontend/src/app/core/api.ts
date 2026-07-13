@@ -1,4 +1,4 @@
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpEvent, HttpResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -14,11 +14,14 @@ import {
   Feature,
   FeatureDetail,
   FeatureStatus,
+  HealthStatus,
   IntegrationOut,
   JiraConnectInput,
   LoginInput,
   ManualRequestInput,
+  PipelineRunDetail,
   PipelineRunResult,
+  PipelineRunSummary,
   RawRequest,
   RegisterInput,
   Roadmap,
@@ -31,6 +34,10 @@ import {
 export class Api {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiBaseUrl;
+
+  getHealth(): Observable<HealthStatus> {
+    return this.http.get<HealthStatus>(`${this.baseUrl}/health`);
+  }
 
   login(payload: LoginInput): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/auth/login`, payload);
@@ -66,6 +73,17 @@ export class Api {
     return this.http.post<{ inserted: number }>(`${this.baseUrl}/requests/upload`, formData);
   }
 
+  /** Same endpoint, but streams HttpEvents (including UploadProgress) so the caller
+   * can render a real percentage instead of an indeterminate spinner. */
+  uploadCsvWithProgress(file: File): Observable<HttpEvent<{ inserted: number }>> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<{ inserted: number }>(`${this.baseUrl}/requests/upload`, formData, {
+      reportProgress: true,
+      observe: 'events',
+    });
+  }
+
   listFeatures(): Observable<Feature[]> {
     return this.http.get<Feature[]>(`${this.baseUrl}/features`);
   }
@@ -95,6 +113,20 @@ export class Api {
 
   exportRoadmapJiraJson(): Observable<HttpResponse<Blob>> {
     return this.http.get(`${this.baseUrl}/roadmap/latest/export/jira.json`, {
+      responseType: 'blob',
+      observe: 'response',
+    });
+  }
+
+  exportBacklogJiraCsv(): Observable<HttpResponse<Blob>> {
+    return this.http.get(`${this.baseUrl}/features/export/jira.csv`, {
+      responseType: 'blob',
+      observe: 'response',
+    });
+  }
+
+  exportBacklogJiraJson(): Observable<HttpResponse<Blob>> {
+    return this.http.get(`${this.baseUrl}/features/export/jira.json`, {
       responseType: 'blob',
       observe: 'response',
     });
@@ -138,5 +170,13 @@ export class Api {
 
   disconnectIntegration(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/integrations/${id}`);
+  }
+
+  listPipelineRuns(): Observable<PipelineRunSummary[]> {
+    return this.http.get<PipelineRunSummary[]>(`${this.baseUrl}/history`);
+  }
+
+  getPipelineRun(id: number): Observable<PipelineRunDetail> {
+    return this.http.get<PipelineRunDetail>(`${this.baseUrl}/history/${id}`);
   }
 }

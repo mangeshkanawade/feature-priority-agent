@@ -8,7 +8,7 @@ from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from app import claude_client
-from app.models import Complexity, Feature, RawRequest, Roadmap, RoadmapItem, Status
+from app.models import Complexity, Feature, PipelineRun, RawRequest, Roadmap, RoadmapItem, Status
 from app.services.scoring import score_feature
 
 # Scheduling every consolidated feature into a sprint at once isn't how a real
@@ -32,11 +32,38 @@ def _reset_previous_run(db: Session) -> None:
     db.commit()
 
 
+def _record_pipeline_run(
+    db: Session, total_requests: int, features: list[Feature], roadmap_summary: str | None = None
+) -> None:
+    """Lightweight history log for the History page - a run entry plus a small
+    point-in-time snapshot of each feature's score, not a full versioned copy
+    of every field (see PipelineRun's docstring in models.py)."""
+    snapshot = [
+        {
+            "name": f.name,
+            "category": f.category,
+            "complexity": f.complexity.value if f.complexity else None,
+            "priority_score": f.priority_score,
+        }
+        for f in features
+    ]
+    db.add(
+        PipelineRun(
+            total_requests=total_requests,
+            features_processed=len(features),
+            roadmap_summary=roadmap_summary,
+            feature_snapshot=snapshot,
+        )
+    )
+    db.commit()
+
+
 def run_pipeline(db: Session) -> list[Feature]:
     _reset_previous_run(db)
 
     raw_requests = db.query(RawRequest).all()
     if not raw_requests:
+        _record_pipeline_run(db, total_requests=0, features=[])
         return []
 
     # Steps 3-5: Claude understands, categorizes, and de-duplicates the batch.
@@ -106,6 +133,7 @@ def run_pipeline(db: Session) -> list[Feature]:
     db.commit()
 
     if not features:
+        _record_pipeline_run(db, total_requests=len(raw_requests), features=[])
         return []
 
     # Steps 6-7: business impact, sentiment, and development complexity via Claude.
@@ -203,5 +231,7 @@ def run_pipeline(db: Session) -> list[Feature]:
                 )
             )
     db.commit()
+
+    _record_pipeline_run(db, total_requests=len(raw_requests), features=features, roadmap_summary=roadmap.summary)
 
     return features

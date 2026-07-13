@@ -1,11 +1,14 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth';
+import { Spinner } from '../../core/spinner';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
   selector: 'app-login',
-  imports: [RouterLink],
+  imports: [RouterLink, Spinner],
   templateUrl: './login.html',
 })
 export class Login {
@@ -14,17 +17,21 @@ export class Login {
 
   readonly email = signal('');
   readonly password = signal('');
+  readonly showPassword = signal(false);
   readonly busy = signal(false);
   readonly errorMessage = signal<string | null>(null);
+  readonly touched = signal(false);
+
+  readonly emailValid = computed(() => EMAIL_PATTERN.test(this.email().trim()));
+  readonly canSubmit = computed(() => this.emailValid() && this.password().length > 0 && !this.busy());
 
   submit(): void {
-    const email = this.email().trim();
-    const password = this.password();
-    if (!email || !password) return;
+    this.touched.set(true);
+    if (!this.canSubmit()) return;
 
     this.busy.set(true);
     this.errorMessage.set(null);
-    this.auth.login({ email, password }).subscribe({
+    this.auth.login({ email: this.email().trim(), password: this.password() }).subscribe({
       next: () => this.router.navigate(['/dashboard']),
       error: (err) => {
         this.busy.set(false);

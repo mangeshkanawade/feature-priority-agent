@@ -172,3 +172,20 @@ class Integration(Base):
     encrypted_token: Mapped[str] = mapped_column(Text)
     last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class PipelineRun(Base):
+    """A lightweight log entry written each time the pipeline runs (Steps 3-10),
+    so a PO/PM can see run history without this app keeping a full versioned
+    snapshot of every field on every Feature. `feature_snapshot` is a small
+    point-in-time copy (name/category/complexity/priority_score only) good
+    enough for a history detail view, not for diffing exact score changes."""
+
+    __tablename__ = "pipeline_runs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    run_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    total_requests: Mapped[int] = mapped_column(Integer, default=0)
+    features_processed: Mapped[int] = mapped_column(Integer, default=0)
+    roadmap_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    feature_snapshot: Mapped[list | None] = mapped_column(JSON, nullable=True)

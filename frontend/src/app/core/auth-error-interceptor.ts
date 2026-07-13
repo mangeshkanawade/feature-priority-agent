@@ -4,7 +4,11 @@ import { catchError, throwError } from 'rxjs';
 
 import { AuthService } from './auth';
 
-const AUTH_ENDPOINTS = ['/auth/login', '/auth/register'];
+// /auth/me is deliberately excluded even though it's a protected endpoint: it's
+// a background session check on app load, and AuthService's own subscription
+// already handles a confirmed-401 there - this interceptor reacting too would
+// force a logout on any transient failure of that one check.
+const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/me'];
 
 export const authErrorInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);

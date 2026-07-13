@@ -1,11 +1,14 @@
+import { HttpEventType } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { Api } from '../../core/api';
 import { AuthService } from '../../core/auth';
 import { categoryClasses, scoreTextClasses } from '../../core/badges';
+import { ConfirmDialogService } from '../../core/confirm-dialog';
+import { LoadingPanel } from '../../core/loading-panel';
 import { DashboardSummary, Feature } from '../../core/models';
-import { IntegrationsPanel } from './integrations-panel';
+import { Spinner } from '../../core/spinner';
 import { QuadrantChart } from './quadrant-chart';
 
 const PITCH_DISMISSED_KEY = 'feature-priority-agent:pitch-dismissed';
@@ -20,13 +23,14 @@ const PIPELINE_STEPS = [
 
 @Component({
   selector: 'app-dashboard',
-  imports: [QuadrantChart, IntegrationsPanel, RouterLink],
+  imports: [QuadrantChart, RouterLink, Spinner, LoadingPanel],
   templateUrl: './dashboard.html',
 })
 export class Dashboard {
   private readonly api = inject(Api);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
+  private readonly confirmDialog = inject(ConfirmDialogService);
 
   readonly greetingName = computed(() => {
     const user = this.auth.currentUser();
@@ -49,6 +53,9 @@ export class Dashboard {
   readonly currentStepIndex = signal(-1);
   private pipelineTimer: ReturnType<typeof setInterval> | null = null;
 
+  readonly uploadFileName = signal<string | null>(null);
+  readonly uploadProgress = signal<number | null>(null);
+
   readonly showAddForm = signal(false);
   readonly addMode = signal<'single' | 'bulk'>('single');
   readonly sourceInput = signal('Manual Entry');
@@ -61,6 +68,10 @@ export class Dashboard {
   readonly bulkLineCount = computed(() => this.bulkText().split('\n').filter((l) => l.trim().length > 0).length);
 
   readonly hasRun = computed(() => (this.summary()?.total_requests ?? 0) > 0);
+
+  readonly pipelineRunning = computed(() => this.currentStepIndex() >= 0 && this.currentStepIndex() < this.pipelineSteps.length);
+  readonly pipelineStepLabel = computed(() => this.pipelineSteps[this.currentStepIndex()] ?? '');
+  readonly pipelineProgress = computed(() => (this.currentStepIndex() / this.pipelineSteps.length) * 100);
 
   readonly lastRunLabel = computed(() => {
     const raw = this.summary()?.last_run_at;
@@ -167,11 +178,26 @@ export class Dashboard {
     const file = input.files?.[0];
     if (!file) return;
 
+    this.uploadFileName.set(file.name);
+    this.uploadProgress.set(0);
+
     this.runAction(`Uploading ${file.name}...`, () =>
-      this.api.uploadCsv(file).subscribe({
-        next: (result) =>
-          this.finishAction(`Uploaded ${result.inserted} requests from ${file.name} - run the pipeline to fold them into the Backlog and Roadmap.`),
-        error: (err) => this.failAction(err),
+      this.api.uploadCsvWithProgress(file).subscribe({
+        next: (event) => {
+          if (event.type === HttpEventType.UploadProgress && event.total) {
+            this.uploadProgress.set(Math.round((100 * event.loaded) / event.total));
+          } else if (event.type === HttpEventType.Response) {
+            const result = event.body!;
+            this.uploadProgress.set(null);
+            this.uploadFileName.set(null);
+            this.finishAction(`Uploaded ${result.inserted} requests from ${file.name} - run the pipeline to fold them into the Backlog and Roadmap.`);
+          }
+        },
+        error: (err) => {
+          this.uploadProgress.set(null);
+          this.uploadFileName.set(null);
+          this.failAction(err);
+        },
       }),
     );
     input.value = '';
@@ -204,10 +230,15 @@ export class Dashboard {
     });
   }
 
-  clearAllData(): void {
-    if (!window.confirm('This will permanently delete all requests, features, customers, and roadmaps. Continue?')) {
-      return;
-    }
+  async clearAllData(): Promise<void> {
+    const confirmed = await this.confirmDialog.confirm({
+      title: 'Clear all data?',
+      message: 'This will permanently delete all requests, features, customers, and roadmaps. This cannot be undone.',
+      confirmText: 'Clear All Data',
+      danger: true,
+    });
+    if (!confirmed) return;
+
     this.runAction('Clearing all data...', () =>
       this.api.clearAllData().subscribe({
         next: () => this.finishAction('All data cleared.'),

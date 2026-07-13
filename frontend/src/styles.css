@@ -15,3 +15,23 @@ body {
   @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
   font-family: var(--font-sans);
 }
+
+/* Indeterminate progress sweep for app-loading-panel */
+@keyframes loading-panel-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* Shine sweep for app-loading-panel's skeleton rows */
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

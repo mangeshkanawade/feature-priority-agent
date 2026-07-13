@@ -27,8 +27,13 @@ export class AuthService {
           this.currentUser.set(user);
           this.initializing.set(false);
         },
-        error: () => {
-          this.clearSession();
+        error: (err) => {
+          // Only a confirmed-invalid/expired token should sign the user out here.
+          // A network blip, cold-start timeout, or transient 5xx must NOT wipe a
+          // perfectly valid session just because this one background check failed.
+          if (err.status === 401) {
+            this.clearSession();
+          }
           this.initializing.set(false);
         },
       });

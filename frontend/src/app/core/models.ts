@@ -174,3 +174,28 @@ export interface SyncResult {
   inserted: number;
   skipped_duplicates: number;
 }
+
+export interface PipelineRunSummary {
+  id: number;
+  run_at: string;
+  total_requests: number;
+  features_processed: number;
+  roadmap_summary: string | null;
+}
+
+export interface FeatureSnapshot {
+  name: string;
+  category: string | null;
+  complexity: string | null;
+  priority_score: number | null;
+}
+
+export interface PipelineRunDetail extends PipelineRunSummary {
+  feature_snapshot: FeatureSnapshot[];
+}
+
+export interface HealthStatus {
+  status: string;
+  database: 'ok' | 'error';
+  anthropic: 'ok' | 'error';
+}

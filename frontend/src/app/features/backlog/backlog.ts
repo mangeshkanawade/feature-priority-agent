@@ -1,4 +1,5 @@
-import { DatePipe, KeyValuePipe } from '@angular/common';
+import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -14,14 +15,19 @@ import {
   scoreBarClasses,
   scoreTextClasses,
   SCORE_FACTOR_LABELS,
+  SCORE_FACTOR_SOURCE,
   sourceChannelClasses,
   statusClasses,
 } from '../../core/badges';
+import { downloadBlob } from '../../core/download';
 
 // Literal rotation classes for the scattered-note effect in the Chaos-to-Clarity
 // panel - Tailwind's JIT scanner needs these spelled out, not built from an index.
 const SCATTER_ROTATIONS = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2', '-rotate-3'];
-import { Feature, FeatureDetail, FeatureStatus } from '../../core/models';
+import { LoadingPanel } from '../../core/loading-panel';
+import { Feature, FeatureDetail, FeatureStatus, ScoreBreakdown, ScoreComponent } from '../../core/models';
+import { ScoreRing } from '../../core/score-ring';
+import { Spinner } from '../../core/spinner';
 
 type SortKey = 'score' | 'requests' | 'acv';
 
@@ -29,7 +35,7 @@ const STATUS_OPTIONS: FeatureStatus[] = ['Backlog', 'Planned', 'In Progress', 'S
 
 @Component({
   selector: 'app-backlog',
-  imports: [KeyValuePipe, DatePipe],
+  imports: [DatePipe, DragDropModule, Spinner, ScoreRing, LoadingPanel],
   templateUrl: './backlog.html',
 })
 export class Backlog {
@@ -52,6 +58,9 @@ export class Backlog {
   readonly selectedComplexity = signal<string | null>(null);
   readonly sortBy = signal<SortKey>('score');
   readonly page = signal(1);
+  readonly viewMode = signal<'table' | 'grid'>('table');
+  readonly exportingCsv = signal(false);
+  readonly exportingJson = signal(false);
 
   static readonly PAGE_SIZE = 20;
 
@@ -60,6 +69,7 @@ export class Backlog {
   protected readonly scoreBarClasses = scoreBarClasses;
   protected readonly scoreTextClasses = scoreTextClasses;
   protected readonly scoreFactorLabels = SCORE_FACTOR_LABELS;
+  protected readonly scoreFactorSource = SCORE_FACTOR_SOURCE;
   protected readonly priorityTier = priorityTier;
   protected readonly priorityTierClasses = priorityTierClasses;
   protected readonly statusClasses = statusClasses;
@@ -138,6 +148,20 @@ export class Backlog {
     });
   }
 
+  /** Weight is fixed and identical for every feature (see scoring.py), so
+   * sorting the rings by weight surfaces the factors that actually moved the
+   * needle first instead of whatever order the backend happened to emit. */
+  sortedScoreBreakdown(breakdown: ScoreBreakdown): [string, ScoreComponent][] {
+    return (Object.entries(breakdown) as [string, ScoreComponent][]).sort((a, b) => b[1].weight - a[1].weight);
+  }
+
+  /** Points this factor actually contributed to the final priority score
+   * (weight x sub-score) - the number that matters more than the raw 0-100
+   * sub-score, since a 100 at 10% weight moves the total less than a 60 at 30%. */
+  scoreContribution(entry: ScoreComponent): number {
+    return Math.round(entry.weight * entry.sub_score * 10) / 10;
+  }
+
   toggleExpanded(id: number): void {
     const next = this.expandedId() === id ? null : id;
     this.expandedId.set(next);
@@ -174,6 +198,38 @@ export class Backlog {
     const index = this.filteredFeatures().findIndex((f) => f.id === featureId);
     if (index === -1) return;
     this.page.set(Math.floor(index / Backlog.PAGE_SIZE) + 1);
+  }
+
+  exportCsv(): void {
+    this.exportingCsv.set(true);
+    this.api.exportBacklogJiraCsv().subscribe({
+      next: (res) => downloadBlob(res, 'backlog-jira-import.csv'),
+      error: () => this.exportingCsv.set(false),
+      complete: () => this.exportingCsv.set(false),
+    });
+  }
+
+  exportJson(): void {
+    this.exportingJson.set(true);
+    this.api.exportBacklogJiraJson().subscribe({
+      next: (res) => downloadBlob(res, 'backlog-export.json'),
+      error: () => this.exportingJson.set(false),
+      complete: () => this.exportingJson.set(false),
+    });
+  }
+
+  /** Grid view shows every filtered feature grouped by status (not paginated) -
+   * the status columns are themselves a natural way to browse a smaller-scale
+   * backlog, and pagination would fight the drag-and-drop interaction. */
+  featuresForStatus(status: FeatureStatus): Feature[] {
+    return this.filteredFeatures().filter((f) => f.status === status);
+  }
+
+  onCardDropped(event: CdkDragDrop<Feature[]>, newStatus: FeatureStatus): void {
+    if (event.previousContainer === event.container) return;
+    const feature = event.previousContainer.data[event.previousIndex];
+    if (feature.status === newStatus) return;
+    this.updateStatus(feature.id, newStatus);
   }
 
   updateStatus(id: number, status: FeatureStatus): void {

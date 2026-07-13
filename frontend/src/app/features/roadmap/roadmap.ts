@@ -1,5 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import {
   categoryClasses,
@@ -10,11 +11,14 @@ import {
   statusClasses,
 } from '../../core/badges';
 import { Api } from '../../core/api';
+import { downloadBlob } from '../../core/download';
+import { LoadingPanel } from '../../core/loading-panel';
 import { FeatureStatus, Roadmap } from '../../core/models';
+import { Spinner } from '../../core/spinner';
 
 @Component({
   selector: 'app-roadmap',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, Spinner, RouterLink, LoadingPanel],
   templateUrl: './roadmap.html',
 })
 export class RoadmapPage {
@@ -141,7 +145,7 @@ export class RoadmapPage {
   exportCsv(): void {
     this.exportingCsv.set(true);
     this.api.exportRoadmapJiraCsv().subscribe({
-      next: (res) => this.downloadBlob(res, 'roadmap-jira-import.csv'),
+      next: (res) => downloadBlob(res, 'roadmap-jira-import.csv'),
       error: () => this.exportingCsv.set(false),
       complete: () => this.exportingCsv.set(false),
     });
@@ -150,23 +154,9 @@ export class RoadmapPage {
   exportJson(): void {
     this.exportingJson.set(true);
     this.api.exportRoadmapJiraJson().subscribe({
-      next: (res) => this.downloadBlob(res, 'roadmap-export.json'),
+      next: (res) => downloadBlob(res, 'roadmap-export.json'),
       error: () => this.exportingJson.set(false),
       complete: () => this.exportingJson.set(false),
     });
-  }
-
-  private downloadBlob(response: { body: Blob | null; headers: { get(name: string): string | null } }, fallbackName: string): void {
-    const blob = response.body;
-    if (!blob) return;
-    const disposition = response.headers.get('content-disposition');
-    const match = disposition?.match(/filename="?([^"]+)"?/);
-    const filename = match?.[1] ?? fallbackName;
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    window.URL.revokeObjectURL(url);
   }
 }

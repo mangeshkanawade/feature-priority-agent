@@ -4,13 +4,14 @@ import { Router } from '@angular/router';
 
 import { Api } from '../../core/api';
 import { scoreTextClasses, tierClasses } from '../../core/badges';
+import { LoadingPanel } from '../../core/loading-panel';
 import { CustomerDetail } from '../../core/models';
 
 const TIER_OPTIONS = ['Enterprise', 'Mid-Market', 'Free Tier'];
 
 @Component({
   selector: 'app-customers',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, LoadingPanel],
   templateUrl: './customers.html',
 })
 export class Customers {

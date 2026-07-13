@@ -62,6 +62,13 @@ def get_client() -> anthropic.Anthropic:
     return _client
 
 
+def check_connection() -> None:
+    """Verifies the Anthropic API key/connectivity without spending on a
+    completion - models.list() is a free metadata call. Raises on failure;
+    callers (the /api/health endpoint) turn that into a status flag."""
+    get_client().models.list(limit=1)
+
+
 def _coerce_json(value):
     """Claude occasionally JSON-stringifies a nested array/object field within an
     otherwise-correct tool call instead of nesting it natively. Recursively parse

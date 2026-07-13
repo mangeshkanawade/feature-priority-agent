@@ -2,15 +2,18 @@ import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Output, computed, inject, signal } from '@angular/core';
 
 import { Api } from '../../core/api';
+import { ConfirmDialogService } from '../../core/confirm-dialog';
 import { IntegrationOut } from '../../core/models';
+import { Spinner } from '../../core/spinner';
 
 @Component({
   selector: 'app-integrations-panel',
-  imports: [DatePipe],
+  imports: [DatePipe, Spinner],
   templateUrl: './integrations-panel.html',
 })
 export class IntegrationsPanel {
   private readonly api = inject(Api);
+  private readonly confirmDialog = inject(ConfirmDialogService);
 
   @Output() readonly imported = new EventEmitter<void>();
 
@@ -117,8 +120,15 @@ export class IntegrationsPanel {
     });
   }
 
-  disconnect(integration: IntegrationOut): void {
-    if (!window.confirm(`Disconnect ${integration.provider}? You can reconnect any time.`)) return;
+  async disconnect(integration: IntegrationOut): Promise<void> {
+    const confirmed = await this.confirmDialog.confirm({
+      title: `Disconnect ${integration.provider}?`,
+      message: 'You can reconnect any time.',
+      confirmText: 'Disconnect',
+      danger: true,
+    });
+    if (!confirmed) return;
+
     this.api.disconnectIntegration(integration.id).subscribe({
       next: () => this.load(),
       error: () => this.load(),

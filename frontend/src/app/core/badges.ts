@@ -78,6 +78,18 @@ export const SCORE_FACTOR_LABELS: Record<string, string> = {
   development_effort: 'Development Effort',
 };
 
+// request_count/customer_revenue/development_effort are computed straight from data
+// (a fixed formula or lookup table) - only business_impact and customer_sentiment are
+// Claude's qualitative judgment call. Surfaced in the UI so it's clear which sub-scores
+// are reproducible math vs. an LLM assessment.
+export const SCORE_FACTOR_SOURCE: Record<string, 'Claude' | 'Data'> = {
+  request_count: 'Data',
+  customer_revenue: 'Data',
+  business_impact: 'Claude',
+  customer_sentiment: 'Claude',
+  development_effort: 'Data',
+};
+
 // Reuses the exact same 80/60/40 thresholds as scoreBarClasses/scoreTextClasses
 // above, so this tier badge can never visually contradict the score coloring.
 export type PriorityTier = 'Build Now' | 'Next Up' | 'Later' | 'Reconsider';
@@ -136,4 +148,14 @@ const DEFAULT_SOURCE_CHANNEL_CLASSES = 'bg-slate-100 text-slate-700 dark:bg-slat
 
 export function sourceChannelClasses(channel: string): string {
   return SOURCE_CHANNEL_CLASSES[channel] ?? DEFAULT_SOURCE_CHANNEL_CLASSES;
+}
+
+const CONNECTION_STATE_DOT_CLASSES: Record<string, string> = {
+  ok: 'bg-emerald-500',
+  error: 'bg-rose-500',
+  checking: 'animate-pulse bg-slate-300 dark:bg-slate-600',
+};
+
+export function connectionStateDotClasses(state: string): string {
+  return CONNECTION_STATE_DOT_CLASSES[state] ?? CONNECTION_STATE_DOT_CLASSES['checking'];
 }

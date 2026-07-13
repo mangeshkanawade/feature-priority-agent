@@ -16,10 +16,7 @@
           class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
         >
           @if (exportingCsv()) {
-            <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 animate-spin">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
-              <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
+            <app-spinner size="md" />
           }
           Export CSV
         </button>
@@ -30,10 +27,7 @@
           class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
         >
           @if (exportingJson()) {
-            <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 animate-spin">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
-              <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
+            <app-spinner size="md" />
           }
           Export JSON
         </button>
@@ -42,12 +36,7 @@
   </div>
 
   @if (loading()) {
-    <div class="flex items-center justify-center rounded-xl border border-slate-200 bg-white py-24 dark:border-slate-800 dark:bg-slate-900">
-      <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6 animate-spin text-slate-400">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.3" />
-        <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
-    </div>
+    <app-loading-panel title="Loading your roadmap..." subtitle="Fetching the latest sprint plan" [skeletonRows]="3" />
   } @else if (error()) {
     <div
       class="flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center dark:border-slate-700 dark:bg-slate-900"
@@ -208,6 +197,13 @@
                   @if (item.feature.recommendation) {
                     <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">{{ item.feature.recommendation }}</p>
                   }
+                  <a
+                    routerLink="/backlog"
+                    [queryParams]="{ highlight: item.feature.id }"
+                    class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                  >
+                    View in Backlog &rarr;
+                  </a>
                 </div>
               }
             </div>
