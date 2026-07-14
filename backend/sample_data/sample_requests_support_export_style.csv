@@ -1,0 +1,106 @@
+Ticket ID,Priority,Requester Email,source,raw_text,customer_name,account_tier,annual_contract_value
+TKT-40000,Low,anchor@co.example.com,Support,Our security team requires SAML-based SSO before we can roll this out company-wide.,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40001,Normal,lumen@studio.example.com,Support,Prospect says SSO with Okta is a hard requirement to close the deal.,Lumen Marketing Studio,Mid-Market,42000
+TKT-40002,High,fieldstone@partners.example.com,Support,Add SAML SSO support,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40003,Urgent,northwind@consulting.example.com,Support,Can we set up single sign-on so employees stop using separate passwords?,Northwind Consulting,Mid-Market,36000
+TKT-40004,Low,pixel@design.example.com,Support,SSO login flow is missing - testers had to use email/password workaround.,Pixel & Co Design,Free Tier,0
+TKT-40005,Normal,solo@ramirez.example.com,Support,Is there a way to log in with our company's identity provider?,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40006,High,greenfield@alliance.example.com,Support,"Need dark mode ASAP, the white screen is brutal at night.",Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40007,Urgent,vantage@analytics.example.com,Support,Please add night theme,Vantage Point Analytics,Mid-Market,64000
+TKT-40008,Low,millbrook@university.example.com,Support,"Dashboard is too bright, any way to switch to a dark theme?",Millbrook University,Mid-Market,51000
+TKT-40009,Normal,anchor@co.example.com,Support,Customer requested a black UI option during the demo.,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40010,High,lumen@studio.example.com,Support,Dark theme required for accessibility testing pass.,Lumen Marketing Studio,Mid-Market,42000
+TKT-40011,Urgent,fieldstone@partners.example.com,Support,Need to export our monthly report as a PDF for the board meeting.,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40012,Low,northwind@consulting.example.com,Support,Export reports to PDF,Northwind Consulting,Mid-Market,36000
+TKT-40013,Normal,pixel@design.example.com,Support,Can we download our report as a PDF instead of just viewing it online?,Pixel & Co Design,Free Tier,0
+TKT-40014,High,solo@ramirez.example.com,Support,Customer wants to generate a PDF version to share with stakeholders.,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40015,Urgent,greenfield@alliance.example.com,Support,Save report as PDF - not currently available in the export menu.,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40016,Low,vantage@analytics.example.com,Support,"We have 3,000 records in a spreadsheet - is there a bulk import option?",Vantage Point Analytics,Mid-Market,64000
+TKT-40017,Normal,millbrook@university.example.com,Support,Add bulk CSV import for records,Millbrook University,Mid-Market,51000
+TKT-40018,High,anchor@co.example.com,Support,"Uploading one record at a time is painful, can we import a CSV instead?",Anchor Manufacturing Co,Mid-Market,85000
+TKT-40019,Urgent,lumen@studio.example.com,Support,Bulk import failed silently on a 500-row file during testing.,Lumen Marketing Studio,Mid-Market,42000
+TKT-40020,Low,fieldstone@partners.example.com,Support,Our compliance policy requires 2FA on all accounts.,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40021,Normal,northwind@consulting.example.com,Support,Implement two-factor authentication (2FA),Northwind Consulting,Mid-Market,36000
+TKT-40022,High,pixel@design.example.com,Support,Is there an option to add an extra login step for security?,Pixel & Co Design,Free Tier,0
+TKT-40023,Urgent,solo@ramirez.example.com,Support,Enterprise prospect flagged 2FA as a blocker in security review.,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40024,Low,greenfield@alliance.example.com,Support,We need to limit what junior staff can see and edit.,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40025,Normal,vantage@analytics.example.com,Support,Add granular role-based permissions,Vantage Point Analytics,Mid-Market,64000
+TKT-40026,High,millbrook@university.example.com,Support,Can I give some users view-only access instead of full edit rights?,Millbrook University,Mid-Market,51000
+TKT-40027,Urgent,anchor@co.example.com,Support,Customer needs custom roles per department before signing.,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40028,Low,lumen@studio.example.com,Support,Permission testing revealed all users currently have admin-level access.,Lumen Marketing Studio,Mid-Market,42000
+TKT-40029,Normal,fieldstone@partners.example.com,Support,Would love a Slack alert whenever a task is assigned to me.,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40030,High,northwind@consulting.example.com,Support,Add Slack integration for notifications,Northwind Consulting,Mid-Market,36000
+TKT-40031,Urgent,pixel@design.example.com,Support,Is there a way to get notified in Slack instead of just email?,Pixel & Co Design,Free Tier,0
+TKT-40032,Low,solo@ramirez.example.com,Support,Prospect uses Slack heavily and wants native notifications.,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40033,Normal,greenfield@alliance.example.com,Support,"Field staff lose connectivity on-site, need offline mode for the mobile app.",Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40034,High,vantage@analytics.example.com,Support,Support offline mode on mobile,Vantage Point Analytics,Mid-Market,64000
+TKT-40035,Urgent,millbrook@university.example.com,Support,The app crashes with no signal - can it work offline and sync later?,Millbrook University,Mid-Market,51000
+TKT-40036,Low,anchor@co.example.com,Support,Offline mode not tested yet - app currently requires constant connection.,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40037,Normal,lumen@studio.example.com,Support,We'd like to customize which metrics show up on our dashboard.,Lumen Marketing Studio,Mid-Market,42000
+TKT-40038,High,fieldstone@partners.example.com,Support,Add customizable dashboard widgets,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40039,Urgent,northwind@consulting.example.com,Support,Can I rearrange or hide some of the dashboard cards?,Northwind Consulting,Mid-Market,36000
+TKT-40040,Low,pixel@design.example.com,Support,Customer wants a configurable dashboard as part of the enterprise package.,Pixel & Co Design,Free Tier,0
+TKT-40041,Normal,solo@ramirez.example.com,Support,We're hitting the API rate limit during our nightly sync job.,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40042,High,greenfield@alliance.example.com,Support,Increase API rate limits for enterprise tier,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40043,Urgent,vantage@analytics.example.com,Support,Getting 429 errors from the API - can our limit be raised?,Vantage Point Analytics,Mid-Market,64000
+TKT-40044,Low,millbrook@university.example.com,Support,Prospect's integration team flagged the current rate limit as too low.,Millbrook University,Mid-Market,51000
+TKT-40045,Normal,anchor@co.example.com,Support,Compliance is asking for a full audit trail of who changed what.,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40046,High,lumen@studio.example.com,Support,Add audit log for account activity,Lumen Marketing Studio,Mid-Market,42000
+TKT-40047,Urgent,fieldstone@partners.example.com,Support,Is there a history log showing which user made a specific change?,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40048,Low,northwind@consulting.example.com,Support,Regulated-industry prospect requires audit logging before purchase.,Northwind Consulting,Mid-Market,36000
+TKT-40049,Normal,pixel@design.example.com,Support,No audit trail found during compliance UAT pass - flagged as a gap.,Pixel & Co Design,Free Tier,0
+TKT-40050,High,solo@ramirez.example.com,Support,Customer needs multi-language support for their EU teams.,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40051,Urgent,greenfield@alliance.example.com,Support,Can the interface be translated into Spanish and French?,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40052,Low,vantage@analytics.example.com,Support,Add i18n / localization support,Vantage Point Analytics,Mid-Market,64000
+TKT-40053,Normal,millbrook@university.example.com,Support,Some of our staff would prefer the app in Portuguese.,Millbrook University,Mid-Market,51000
+TKT-40054,High,anchor@co.example.com,Support,Invoice approval workflow is missing,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40055,Urgent,lumen@studio.example.com,Support,We need a multi-step approval process before invoices go out.,Lumen Marketing Studio,Mid-Market,42000
+TKT-40056,Low,fieldstone@partners.example.com,Support,Is there a way to require manager sign-off on invoices over a certain amount?,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40057,Normal,northwind@consulting.example.com,Support,Finance-heavy prospect wants configurable approval chains.,Northwind Consulting,Mid-Market,36000
+TKT-40058,High,pixel@design.example.com,Support,"Dashboard is really slow to load, sometimes 10+ seconds.",Pixel & Co Design,Free Tier,0
+TKT-40059,Urgent,solo@ramirez.example.com,Support,"Performance has degraded a lot over the past month, especially the home screen.",Solo Founder - J. Ramirez,Free Tier,0
+TKT-40060,Low,greenfield@alliance.example.com,Support,Investigate and improve dashboard load performance,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40061,Normal,vantage@analytics.example.com,Support,Load time exceeded 8s during performance testing on large accounts.,Vantage Point Analytics,Mid-Market,64000
+TKT-40062,High,millbrook@university.example.com,Support,"Login with Google please, typing passwords every time is annoying.",Millbrook University,Mid-Market,51000
+TKT-40063,Urgent,anchor@co.example.com,Support,Can we sign in with our Google Workspace account?,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40064,Low,lumen@studio.example.com,Support,Add Google OAuth login option,Lumen Marketing Studio,Mid-Market,42000
+TKT-40065,Normal,fieldstone@partners.example.com,Support,Can reports be emailed to us automatically every Monday morning?,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40066,High,northwind@consulting.example.com,Support,Add scheduled/recurring report delivery,Northwind Consulting,Mid-Market,36000
+TKT-40067,Urgent,pixel@design.example.com,Support,I have to manually export the same report every week - can it be automated?,Pixel & Co Design,Free Tier,0
+TKT-40068,Low,solo@ramirez.example.com,Support,Customer wants scheduled reporting as part of onboarding.,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40069,Normal,greenfield@alliance.example.com,Support,We'd like to receive a webhook whenever a record status changes.,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40070,High,vantage@analytics.example.com,Support,Add outbound webhooks for status changes,Vantage Point Analytics,Mid-Market,64000
+TKT-40071,Urgent,millbrook@university.example.com,Support,Does the platform support webhooks for our internal automation?,Millbrook University,Mid-Market,51000
+TKT-40072,Low,anchor@co.example.com,Support,I accidentally deleted a field's data and there's no way to undo it.,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40073,Normal,lumen@studio.example.com,Support,Can we get version history so we can revert accidental edits?,Lumen Marketing Studio,Mid-Market,42000
+TKT-40074,High,fieldstone@partners.example.com,Support,Add undo / edit history for records,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40075,Urgent,northwind@consulting.example.com,Support,No recovery option found after a destructive edit during test pass.,Northwind Consulting,Mid-Market,36000
+TKT-40076,Low,pixel@design.example.com,Support,Reseller partner wants to white-label the platform with their own logo.,Pixel & Co Design,Free Tier,0
+TKT-40077,Normal,solo@ramirez.example.com,Support,Can we customize the colors and logo to match our brand?,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40078,High,greenfield@alliance.example.com,Support,Add white-label / custom branding support,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40079,Urgent,vantage@analytics.example.com,Support,Search only matches exact titles - can it search descriptions too?,Vantage Point Analytics,Mid-Market,64000
+TKT-40080,Low,millbrook@university.example.com,Support,"We need more filter options, like filtering by date range and owner together.",Millbrook University,Mid-Market,51000
+TKT-40081,Normal,anchor@co.example.com,Support,Improve search to support multi-field filtering,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40082,High,lumen@studio.example.com,Support,Search returned zero results for a partial match during testing.,Lumen Marketing Studio,Mid-Market,42000
+TKT-40083,Urgent,fieldstone@partners.example.com,Support,Would like to connect this to Zapier to automate our workflows.,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40084,Low,northwind@consulting.example.com,Support,Add Zapier integration,Northwind Consulting,Mid-Market,36000
+TKT-40085,Normal,pixel@design.example.com,Support,Prospect's ops team specifically asked about Zapier support.,Pixel & Co Design,Free Tier,0
+TKT-40086,High,solo@ramirez.example.com,Support,A visually impaired team member can't navigate the app with a screen reader.,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40087,Urgent,greenfield@alliance.example.com,Support,We need WCAG-compliant accessibility for our public sector contract.,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40088,Low,vantage@analytics.example.com,Support,Improve screen reader / keyboard navigation accessibility,Vantage Point Analytics,Mid-Market,64000
+TKT-40089,Normal,millbrook@university.example.com,Support,Accessibility audit found multiple screen-reader blockers.,Millbrook University,Mid-Market,51000
+TKT-40090,High,anchor@co.example.com,Support,Password reset email never arrives - had to contact support twice.,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40091,Urgent,lumen@studio.example.com,Support,Can we get a way to duplicate a project instead of rebuilding from scratch?,Lumen Marketing Studio,Mid-Market,42000
+TKT-40092,Low,fieldstone@partners.example.com,Support,Add keyboard shortcuts for common actions,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40093,Normal,northwind@consulting.example.com,Support,Prospect asked whether there's a public status page for uptime.,Northwind Consulting,Mid-Market,36000
+TKT-40094,High,pixel@design.example.com,Support,Timezone displayed incorrectly for users outside US Eastern during test pass.,Pixel & Co Design,Free Tier,0
+TKT-40095,Urgent,solo@ramirez.example.com,Support,Bulk delete would save us hours - right now we remove records one by one.,Solo Founder - J. Ramirez,Free Tier,0
+TKT-40096,Low,greenfield@alliance.example.com,Support,Would like the ability to tag records with custom labels.,Greenfield Nonprofit Alliance,Free Tier,0
+TKT-40097,Normal,vantage@analytics.example.com,Support,Add tagging/labeling support for records,Vantage Point Analytics,Mid-Market,64000
+TKT-40098,High,millbrook@university.example.com,Support,Customer wants a free trial extension before committing to annual plan.,Millbrook University,Mid-Market,51000
+TKT-40099,Urgent,anchor@co.example.com,Support,Notifications keep arriving twice for the same event.,Anchor Manufacturing Co,Mid-Market,85000
+TKT-40100,Low,lumen@studio.example.com,Support,Duplicate notification bug reproduced consistently during regression testing.,Lumen Marketing Studio,Mid-Market,42000
+TKT-40101,Normal,fieldstone@partners.example.com,Support,Our team needs a shared calendar view of upcoming deadlines.,Fieldstone Realty Partners,Mid-Market,58000
+TKT-40102,High,northwind@consulting.example.com,Support,Add calendar view for deadlines/milestones,Northwind Consulting,Mid-Market,36000
+TKT-40103,Urgent,pixel@design.example.com,Support,Is there a way to merge two duplicate customer records?,Pixel & Co Design,Free Tier,0
+TKT-40104,Low,solo@ramirez.example.com,Support,Enterprise prospect requires a signed SOC 2 report before proceeding.,Solo Founder - J. Ramirez,Free Tier,0

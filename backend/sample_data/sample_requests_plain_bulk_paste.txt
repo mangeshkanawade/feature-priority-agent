@@ -1,0 +1,105 @@
+Can reports be emailed to us automatically every Monday morning?
+Increase API rate limits for enterprise tier
+Save report as PDF - not currently available in the export menu.
+Customer requested a black UI option during the demo.
+Notifications keep arriving twice for the same event.
+Dashboard is really slow to load, sometimes 10+ seconds.
+Prospect says SSO with Okta is a hard requirement to close the deal.
+Can we get version history so we can revert accidental edits?
+Reseller partner wants to white-label the platform with their own logo.
+Search returned zero results for a partial match during testing.
+We need more filter options, like filtering by date range and owner together.
+Would like to connect this to Zapier to automate our workflows.
+Dark theme required for accessibility testing pass.
+We're hitting the API rate limit during our nightly sync job.
+I have to manually export the same report every week - can it be automated?
+Add scheduled/recurring report delivery
+Add i18n / localization support
+Is there a way to require manager sign-off on invoices over a certain amount?
+Field staff lose connectivity on-site, need offline mode for the mobile app.
+Add Slack integration for notifications
+Customer wants scheduled reporting as part of onboarding.
+Investigate and improve dashboard load performance
+I accidentally deleted a field's data and there's no way to undo it.
+Can I give some users view-only access instead of full edit rights?
+Performance has degraded a lot over the past month, especially the home screen.
+Dashboard is too bright, any way to switch to a dark theme?
+Implement two-factor authentication (2FA)
+Can we sign in with our Google Workspace account?
+Prospect uses Slack heavily and wants native notifications.
+Add Zapier integration
+We'd like to customize which metrics show up on our dashboard.
+Prospect's integration team flagged the current rate limit as too low.
+Add white-label / custom branding support
+Add tagging/labeling support for records
+Customer needs multi-language support for their EU teams.
+Login with Google please, typing passwords every time is annoying.
+Compliance is asking for a full audit trail of who changed what.
+No audit trail found during compliance UAT pass - flagged as a gap.
+Is there a history log showing which user made a specific change?
+Is there a way to merge two duplicate customer records?
+We need a multi-step approval process before invoices go out.
+Accessibility audit found multiple screen-reader blockers.
+Export reports to PDF
+Offline mode not tested yet - app currently requires constant connection.
+Enterprise prospect flagged 2FA as a blocker in security review.
+Can I rearrange or hide some of the dashboard cards?
+Customer wants a configurable dashboard as part of the enterprise package.
+Uploading one record at a time is painful, can we import a CSV instead?
+Search only matches exact titles - can it search descriptions too?
+Is there a way to log in with our company's identity provider?
+We need to limit what junior staff can see and edit.
+Please add night theme
+Support offline mode on mobile
+Prospect's ops team specifically asked about Zapier support.
+Add audit log for account activity
+Add SAML SSO support
+Can the interface be translated into Spanish and French?
+We have 3,000 records in a spreadsheet - is there a bulk import option?
+Add customizable dashboard widgets
+Load time exceeded 8s during performance testing on large accounts.
+Enterprise prospect requires a signed SOC 2 report before proceeding.
+Is there an option to add an extra login step for security?
+Need dark mode ASAP, the white screen is brutal at night.
+Regulated-industry prospect requires audit logging before purchase.
+We need WCAG-compliant accessibility for our public sector contract.
+Bulk delete would save us hours - right now we remove records one by one.
+Add outbound webhooks for status changes
+Would like the ability to tag records with custom labels.
+Bulk import failed silently on a 500-row file during testing.
+Add undo / edit history for records
+Getting 429 errors from the API - can our limit be raised?
+Password reset email never arrives - had to contact support twice.
+Our compliance policy requires 2FA on all accounts.
+Our security team requires SAML-based SSO before we can roll this out company-wide.
+Duplicate notification bug reproduced consistently during regression testing.
+Can we get a way to duplicate a project instead of rebuilding from scratch?
+Finance-heavy prospect wants configurable approval chains.
+Customer wants a free trial extension before committing to annual plan.
+Some of our staff would prefer the app in Portuguese.
+Prospect asked whether there's a public status page for uptime.
+Add granular role-based permissions
+Does the platform support webhooks for our internal automation?
+Improve screen reader / keyboard navigation accessibility
+Can we customize the colors and logo to match our brand?
+Add Google OAuth login option
+Would love a Slack alert whenever a task is assigned to me.
+Customer needs custom roles per department before signing.
+Add keyboard shortcuts for common actions
+Add calendar view for deadlines/milestones
+SSO login flow is missing - testers had to use email/password workaround.
+Invoice approval workflow is missing
+No recovery option found after a destructive edit during test pass.
+Need to export our monthly report as a PDF for the board meeting.
+We'd like to receive a webhook whenever a record status changes.
+A visually impaired team member can't navigate the app with a screen reader.
+Can we download our report as a PDF instead of just viewing it online?
+Our team needs a shared calendar view of upcoming deadlines.
+Add bulk CSV import for records
+Permission testing revealed all users currently have admin-level access.
+Is there a way to get notified in Slack instead of just email?
+The app crashes with no signal - can it work offline and sync later?
+Timezone displayed incorrectly for users outside US Eastern during test pass.
+Can we set up single sign-on so employees stop using separate passwords?
+Customer wants to generate a PDF version to share with stakeholders.
+Improve search to support multi-field filtering

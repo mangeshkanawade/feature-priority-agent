@@ -1,0 +1,106 @@
+Issue Key,Issue Type,source,raw_text,Status,Reporter,customer_name,account_tier,annual_contract_value,Created
+PROD-1000,Story,Jira,Our security team requires SAML-based SSO before we can roll this out company-wide.,Backlog,product-team,,,,2026-06-01
+PROD-1001,Story,Jira,Prospect says SSO with Okta is a hard requirement to close the deal.,Backlog,product-team,Fieldstone Realty Partners,Mid-Market,58000,2026-06-02
+PROD-1002,Story,Jira,Add SAML SSO support,Backlog,product-team,Northwind Consulting,Mid-Market,36000,2026-06-03
+PROD-1003,Story,Jira,Can we set up single sign-on so employees stop using separate passwords?,Backlog,product-team,,,,2026-06-04
+PROD-1004,Story,Jira,SSO login flow is missing - testers had to use email/password workaround.,Backlog,product-team,Pixel & Co Design,Free Tier,0,2026-06-05
+PROD-1005,Story,Jira,Is there a way to log in with our company's identity provider?,Backlog,product-team,Solo Founder - J. Ramirez,Free Tier,0,2026-06-06
+PROD-1006,Story,Jira,"Need dark mode ASAP, the white screen is brutal at night.",Backlog,product-team,,,,2026-06-07
+PROD-1007,Story,Jira,Please add night theme,Backlog,product-team,Greenfield Nonprofit Alliance,Free Tier,0,2026-06-08
+PROD-1008,Story,Jira,"Dashboard is too bright, any way to switch to a dark theme?",Backlog,product-team,Vantage Point Analytics,Mid-Market,64000,2026-06-09
+PROD-1009,Story,Jira,Customer requested a black UI option during the demo.,Backlog,product-team,,,,2026-06-10
+PROD-1010,Story,Jira,Dark theme required for accessibility testing pass.,Backlog,product-team,Redwood Insurance Brokers,Enterprise,515000,2026-06-11
+PROD-1011,Story,Jira,Need to export our monthly report as a PDF for the board meeting.,Backlog,product-team,Millbrook University,Mid-Market,51000,2026-06-12
+PROD-1012,Story,Jira,Export reports to PDF,Backlog,product-team,,,,2026-06-13
+PROD-1013,Story,Jira,Can we download our report as a PDF instead of just viewing it online?,Backlog,product-team,Skyline Hospitality Group,Enterprise,445000,2026-06-14
+PROD-1014,Story,Jira,Customer wants to generate a PDF version to share with stakeholders.,Backlog,product-team,Nimbus Retail Group,Enterprise,480000,2026-06-15
+PROD-1015,Story,Jira,Save report as PDF - not currently available in the export menu.,Backlog,product-team,,,,2026-06-16
+PROD-1016,Story,Jira,"We have 3,000 records in a spreadsheet - is there a bulk import option?",Backlog,product-team,BrightPath Logistics,Enterprise,610000,2026-06-17
+PROD-1017,Story,Jira,Add bulk CSV import for records,Backlog,product-team,Orbit Financial Services,Enterprise,725000,2026-06-18
+PROD-1018,Story,Jira,"Uploading one record at a time is painful, can we import a CSV instead?",Backlog,product-team,,,,2026-06-19
+PROD-1019,Story,Jira,Bulk import failed silently on a 500-row file during testing.,Backlog,product-team,Cascade Health Systems,Enterprise,390000,2026-06-20
+PROD-1020,Story,Jira,Our compliance policy requires 2FA on all accounts.,Backlog,product-team,Anchor Manufacturing Co,Mid-Market,85000,2026-06-21
+PROD-1021,Story,Jira,Implement two-factor authentication (2FA),Backlog,product-team,,,,2026-06-22
+PROD-1022,Story,Jira,Is there an option to add an extra login step for security?,Backlog,product-team,Lumen Marketing Studio,Mid-Market,42000,2026-06-23
+PROD-1023,Story,Jira,Enterprise prospect flagged 2FA as a blocker in security review.,Backlog,product-team,Fieldstone Realty Partners,Mid-Market,58000,2026-06-24
+PROD-1024,Story,Jira,We need to limit what junior staff can see and edit.,Backlog,product-team,,,,2026-06-25
+PROD-1025,Story,Jira,Add granular role-based permissions,Backlog,product-team,Northwind Consulting,Mid-Market,36000,2026-06-26
+PROD-1026,Story,Jira,Can I give some users view-only access instead of full edit rights?,Backlog,product-team,Pixel & Co Design,Free Tier,0,2026-06-27
+PROD-1027,Story,Jira,Customer needs custom roles per department before signing.,Backlog,product-team,,,,2026-06-28
+PROD-1028,Story,Jira,Permission testing revealed all users currently have admin-level access.,Backlog,product-team,Solo Founder - J. Ramirez,Free Tier,0,2026-06-01
+PROD-1029,Story,Jira,Would love a Slack alert whenever a task is assigned to me.,Backlog,product-team,Greenfield Nonprofit Alliance,Free Tier,0,2026-06-02
+PROD-1030,Story,Jira,Add Slack integration for notifications,Backlog,product-team,,,,2026-06-03
+PROD-1031,Story,Jira,Is there a way to get notified in Slack instead of just email?,Backlog,product-team,Vantage Point Analytics,Mid-Market,64000,2026-06-04
+PROD-1032,Story,Jira,Prospect uses Slack heavily and wants native notifications.,Backlog,product-team,Redwood Insurance Brokers,Enterprise,515000,2026-06-05
+PROD-1033,Story,Jira,"Field staff lose connectivity on-site, need offline mode for the mobile app.",Backlog,product-team,,,,2026-06-06
+PROD-1034,Story,Jira,Support offline mode on mobile,Backlog,product-team,Millbrook University,Mid-Market,51000,2026-06-07
+PROD-1035,Story,Jira,The app crashes with no signal - can it work offline and sync later?,Backlog,product-team,Skyline Hospitality Group,Enterprise,445000,2026-06-08
+PROD-1036,Story,Jira,Offline mode not tested yet - app currently requires constant connection.,Backlog,product-team,,,,2026-06-09
+PROD-1037,Story,Jira,We'd like to customize which metrics show up on our dashboard.,Backlog,product-team,Nimbus Retail Group,Enterprise,480000,2026-06-10
+PROD-1038,Story,Jira,Add customizable dashboard widgets,Backlog,product-team,BrightPath Logistics,Enterprise,610000,2026-06-11
+PROD-1039,Story,Jira,Can I rearrange or hide some of the dashboard cards?,Backlog,product-team,,,,2026-06-12
+PROD-1040,Story,Jira,Customer wants a configurable dashboard as part of the enterprise package.,Backlog,product-team,Orbit Financial Services,Enterprise,725000,2026-06-13
+PROD-1041,Story,Jira,We're hitting the API rate limit during our nightly sync job.,Backlog,product-team,Cascade Health Systems,Enterprise,390000,2026-06-14
+PROD-1042,Story,Jira,Increase API rate limits for enterprise tier,Backlog,product-team,,,,2026-06-15
+PROD-1043,Story,Jira,Getting 429 errors from the API - can our limit be raised?,Backlog,product-team,Anchor Manufacturing Co,Mid-Market,85000,2026-06-16
+PROD-1044,Story,Jira,Prospect's integration team flagged the current rate limit as too low.,Backlog,product-team,Lumen Marketing Studio,Mid-Market,42000,2026-06-17
+PROD-1045,Story,Jira,Compliance is asking for a full audit trail of who changed what.,Backlog,product-team,,,,2026-06-18
+PROD-1046,Story,Jira,Add audit log for account activity,Backlog,product-team,Fieldstone Realty Partners,Mid-Market,58000,2026-06-19
+PROD-1047,Story,Jira,Is there a history log showing which user made a specific change?,Backlog,product-team,Northwind Consulting,Mid-Market,36000,2026-06-20
+PROD-1048,Story,Jira,Regulated-industry prospect requires audit logging before purchase.,Backlog,product-team,,,,2026-06-21
+PROD-1049,Story,Jira,No audit trail found during compliance UAT pass - flagged as a gap.,Backlog,product-team,Pixel & Co Design,Free Tier,0,2026-06-22
+PROD-1050,Story,Jira,Customer needs multi-language support for their EU teams.,Backlog,product-team,Solo Founder - J. Ramirez,Free Tier,0,2026-06-23
+PROD-1051,Story,Jira,Can the interface be translated into Spanish and French?,Backlog,product-team,,,,2026-06-24
+PROD-1052,Story,Jira,Add i18n / localization support,Backlog,product-team,Greenfield Nonprofit Alliance,Free Tier,0,2026-06-25
+PROD-1053,Story,Jira,Some of our staff would prefer the app in Portuguese.,Backlog,product-team,Vantage Point Analytics,Mid-Market,64000,2026-06-26
+PROD-1054,Story,Jira,Invoice approval workflow is missing,Backlog,product-team,,,,2026-06-27
+PROD-1055,Story,Jira,We need a multi-step approval process before invoices go out.,Backlog,product-team,Redwood Insurance Brokers,Enterprise,515000,2026-06-28
+PROD-1056,Story,Jira,Is there a way to require manager sign-off on invoices over a certain amount?,Backlog,product-team,Millbrook University,Mid-Market,51000,2026-06-01
+PROD-1057,Story,Jira,Finance-heavy prospect wants configurable approval chains.,Backlog,product-team,,,,2026-06-02
+PROD-1058,Story,Jira,"Dashboard is really slow to load, sometimes 10+ seconds.",Backlog,product-team,Skyline Hospitality Group,Enterprise,445000,2026-06-03
+PROD-1059,Story,Jira,"Performance has degraded a lot over the past month, especially the home screen.",Backlog,product-team,Nimbus Retail Group,Enterprise,480000,2026-06-04
+PROD-1060,Story,Jira,Investigate and improve dashboard load performance,Backlog,product-team,,,,2026-06-05
+PROD-1061,Story,Jira,Load time exceeded 8s during performance testing on large accounts.,Backlog,product-team,BrightPath Logistics,Enterprise,610000,2026-06-06
+PROD-1062,Story,Jira,"Login with Google please, typing passwords every time is annoying.",Backlog,product-team,Orbit Financial Services,Enterprise,725000,2026-06-07
+PROD-1063,Story,Jira,Can we sign in with our Google Workspace account?,Backlog,product-team,,,,2026-06-08
+PROD-1064,Story,Jira,Add Google OAuth login option,Backlog,product-team,Cascade Health Systems,Enterprise,390000,2026-06-09
+PROD-1065,Story,Jira,Can reports be emailed to us automatically every Monday morning?,Backlog,product-team,Anchor Manufacturing Co,Mid-Market,85000,2026-06-10
+PROD-1066,Story,Jira,Add scheduled/recurring report delivery,Backlog,product-team,,,,2026-06-11
+PROD-1067,Story,Jira,I have to manually export the same report every week - can it be automated?,Backlog,product-team,Lumen Marketing Studio,Mid-Market,42000,2026-06-12
+PROD-1068,Story,Jira,Customer wants scheduled reporting as part of onboarding.,Backlog,product-team,Fieldstone Realty Partners,Mid-Market,58000,2026-06-13
+PROD-1069,Story,Jira,We'd like to receive a webhook whenever a record status changes.,Backlog,product-team,,,,2026-06-14
+PROD-1070,Story,Jira,Add outbound webhooks for status changes,Backlog,product-team,Northwind Consulting,Mid-Market,36000,2026-06-15
+PROD-1071,Story,Jira,Does the platform support webhooks for our internal automation?,Backlog,product-team,Pixel & Co Design,Free Tier,0,2026-06-16
+PROD-1072,Story,Jira,I accidentally deleted a field's data and there's no way to undo it.,Backlog,product-team,,,,2026-06-17
+PROD-1073,Story,Jira,Can we get version history so we can revert accidental edits?,Backlog,product-team,Solo Founder - J. Ramirez,Free Tier,0,2026-06-18
+PROD-1074,Story,Jira,Add undo / edit history for records,Backlog,product-team,Greenfield Nonprofit Alliance,Free Tier,0,2026-06-19
+PROD-1075,Story,Jira,No recovery option found after a destructive edit during test pass.,Backlog,product-team,,,,2026-06-20
+PROD-1076,Story,Jira,Reseller partner wants to white-label the platform with their own logo.,Backlog,product-team,Vantage Point Analytics,Mid-Market,64000,2026-06-21
+PROD-1077,Story,Jira,Can we customize the colors and logo to match our brand?,Backlog,product-team,Redwood Insurance Brokers,Enterprise,515000,2026-06-22
+PROD-1078,Story,Jira,Add white-label / custom branding support,Backlog,product-team,,,,2026-06-23
+PROD-1079,Story,Jira,Search only matches exact titles - can it search descriptions too?,Backlog,product-team,Millbrook University,Mid-Market,51000,2026-06-24
+PROD-1080,Story,Jira,"We need more filter options, like filtering by date range and owner together.",Backlog,product-team,Skyline Hospitality Group,Enterprise,445000,2026-06-25
+PROD-1081,Story,Jira,Improve search to support multi-field filtering,Backlog,product-team,,,,2026-06-26
+PROD-1082,Story,Jira,Search returned zero results for a partial match during testing.,Backlog,product-team,Nimbus Retail Group,Enterprise,480000,2026-06-27
+PROD-1083,Story,Jira,Would like to connect this to Zapier to automate our workflows.,Backlog,product-team,BrightPath Logistics,Enterprise,610000,2026-06-28
+PROD-1084,Story,Jira,Add Zapier integration,Backlog,product-team,,,,2026-06-01
+PROD-1085,Story,Jira,Prospect's ops team specifically asked about Zapier support.,Backlog,product-team,Orbit Financial Services,Enterprise,725000,2026-06-02
+PROD-1086,Story,Jira,A visually impaired team member can't navigate the app with a screen reader.,Backlog,product-team,Cascade Health Systems,Enterprise,390000,2026-06-03
+PROD-1087,Story,Jira,We need WCAG-compliant accessibility for our public sector contract.,Backlog,product-team,,,,2026-06-04
+PROD-1088,Story,Jira,Improve screen reader / keyboard navigation accessibility,Backlog,product-team,Anchor Manufacturing Co,Mid-Market,85000,2026-06-05
+PROD-1089,Story,Jira,Accessibility audit found multiple screen-reader blockers.,Backlog,product-team,Lumen Marketing Studio,Mid-Market,42000,2026-06-06
+PROD-1090,Story,Jira,Password reset email never arrives - had to contact support twice.,Backlog,product-team,,,,2026-06-07
+PROD-1091,Story,Jira,Can we get a way to duplicate a project instead of rebuilding from scratch?,Backlog,product-team,Fieldstone Realty Partners,Mid-Market,58000,2026-06-08
+PROD-1092,Story,Jira,Add keyboard shortcuts for common actions,Backlog,product-team,Northwind Consulting,Mid-Market,36000,2026-06-09
+PROD-1093,Story,Jira,Prospect asked whether there's a public status page for uptime.,Backlog,product-team,,,,2026-06-10
+PROD-1094,Story,Jira,Timezone displayed incorrectly for users outside US Eastern during test pass.,Backlog,product-team,Pixel & Co Design,Free Tier,0,2026-06-11
+PROD-1095,Story,Jira,Bulk delete would save us hours - right now we remove records one by one.,Backlog,product-team,Solo Founder - J. Ramirez,Free Tier,0,2026-06-12
+PROD-1096,Story,Jira,Would like the ability to tag records with custom labels.,Backlog,product-team,,,,2026-06-13
+PROD-1097,Story,Jira,Add tagging/labeling support for records,Backlog,product-team,Greenfield Nonprofit Alliance,Free Tier,0,2026-06-14
+PROD-1098,Story,Jira,Customer wants a free trial extension before committing to annual plan.,Backlog,product-team,Vantage Point Analytics,Mid-Market,64000,2026-06-15
+PROD-1099,Story,Jira,Notifications keep arriving twice for the same event.,Backlog,product-team,,,,2026-06-16
+PROD-1100,Story,Jira,Duplicate notification bug reproduced consistently during regression testing.,Backlog,product-team,Redwood Insurance Brokers,Enterprise,515000,2026-06-17
+PROD-1101,Story,Jira,Our team needs a shared calendar view of upcoming deadlines.,Backlog,product-team,Millbrook University,Mid-Market,51000,2026-06-18
+PROD-1102,Story,Jira,Add calendar view for deadlines/milestones,Backlog,product-team,,,,2026-06-19
+PROD-1103,Story,Jira,Is there a way to merge two duplicate customer records?,Backlog,product-team,Skyline Hospitality Group,Enterprise,445000,2026-06-20
+PROD-1104,Story,Jira,Enterprise prospect requires a signed SOC 2 report before proceeding.,Backlog,product-team,Nimbus Retail Group,Enterprise,480000,2026-06-21

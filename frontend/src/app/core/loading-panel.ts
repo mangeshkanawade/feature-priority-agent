@@ -13,6 +13,9 @@ const SUBTITLE_WIDTHS = ['w-1/3', 'w-1/2', 'w-2/5'];
   selector: 'app-loading-panel',
   imports: [],
   templateUrl: './loading-panel.html',
+  // Custom elements default to display:inline, which breaks the parent's
+  // space-y-* margin-top spacing between this and its siblings.
+  host: { class: 'block' },
 })
 export class LoadingPanel {
   readonly title = input.required<string>();

@@ -10,6 +10,9 @@ import { Spinner } from '../../core/spinner';
   selector: 'app-integrations-panel',
   imports: [DatePipe, Spinner],
   templateUrl: './integrations-panel.html',
+  // Custom elements default to display:inline, which breaks the parent's
+  // space-y-* margin-top spacing between this and its siblings.
+  host: { class: 'block' },
 })
 export class IntegrationsPanel {
   private readonly api = inject(Api);

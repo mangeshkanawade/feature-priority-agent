@@ -1,0 +1,106 @@
+source,raw_text,customer_name,account_tier,annual_contract_value
+Email,Our security team requires SAML-based SSO before we can roll this out company-wide.,Nimbus Retail Group,Enterprise,480000
+Sales,Prospect says SSO with Okta is a hard requirement to close the deal.,BrightPath Logistics,Enterprise,610000
+Jira,Add SAML SSO support,Orbit Financial Services,Enterprise,725000
+Support,Can we set up single sign-on so employees stop using separate passwords?,Cascade Health Systems,Enterprise,390000
+UAT,SSO login flow is missing - testers had to use email/password workaround.,Anchor Manufacturing Co,Mid-Market,85000
+Support,Is there a way to log in with our company's identity provider?,Lumen Marketing Studio,Mid-Market,42000
+Email,"Need dark mode ASAP, the white screen is brutal at night.",Fieldstone Realty Partners,Mid-Market,58000
+Jira,Please add night theme,Northwind Consulting,Mid-Market,36000
+Support,"Dashboard is too bright, any way to switch to a dark theme?",Pixel & Co Design,Free Tier,0
+Sales,Customer requested a black UI option during the demo.,Solo Founder - J. Ramirez,Free Tier,0
+UAT,Dark theme required for accessibility testing pass.,Greenfield Nonprofit Alliance,Free Tier,0
+Email,Need to export our monthly report as a PDF for the board meeting.,Vantage Point Analytics,Mid-Market,64000
+Jira,Export reports to PDF,Redwood Insurance Brokers,Enterprise,515000
+Support,Can we download our report as a PDF instead of just viewing it online?,Millbrook University,Mid-Market,51000
+Sales,Customer wants to generate a PDF version to share with stakeholders.,Skyline Hospitality Group,Enterprise,445000
+UAT,Save report as PDF - not currently available in the export menu.,Nimbus Retail Group,Enterprise,480000
+Email,"We have 3,000 records in a spreadsheet - is there a bulk import option?",BrightPath Logistics,Enterprise,610000
+Jira,Add bulk CSV import for records,Orbit Financial Services,Enterprise,725000
+Support,"Uploading one record at a time is painful, can we import a CSV instead?",Cascade Health Systems,Enterprise,390000
+UAT,Bulk import failed silently on a 500-row file during testing.,Anchor Manufacturing Co,Mid-Market,85000
+Email,Our compliance policy requires 2FA on all accounts.,Lumen Marketing Studio,Mid-Market,42000
+Jira,Implement two-factor authentication (2FA),Fieldstone Realty Partners,Mid-Market,58000
+Support,Is there an option to add an extra login step for security?,Northwind Consulting,Mid-Market,36000
+Sales,Enterprise prospect flagged 2FA as a blocker in security review.,Pixel & Co Design,Free Tier,0
+Email,We need to limit what junior staff can see and edit.,Solo Founder - J. Ramirez,Free Tier,0
+Jira,Add granular role-based permissions,Greenfield Nonprofit Alliance,Free Tier,0
+Support,Can I give some users view-only access instead of full edit rights?,Vantage Point Analytics,Mid-Market,64000
+Sales,Customer needs custom roles per department before signing.,Redwood Insurance Brokers,Enterprise,515000
+UAT,Permission testing revealed all users currently have admin-level access.,Millbrook University,Mid-Market,51000
+Email,Would love a Slack alert whenever a task is assigned to me.,Skyline Hospitality Group,Enterprise,445000
+Jira,Add Slack integration for notifications,Nimbus Retail Group,Enterprise,480000
+Support,Is there a way to get notified in Slack instead of just email?,BrightPath Logistics,Enterprise,610000
+Sales,Prospect uses Slack heavily and wants native notifications.,Orbit Financial Services,Enterprise,725000
+Email,"Field staff lose connectivity on-site, need offline mode for the mobile app.",Cascade Health Systems,Enterprise,390000
+Jira,Support offline mode on mobile,Anchor Manufacturing Co,Mid-Market,85000
+Support,The app crashes with no signal - can it work offline and sync later?,Lumen Marketing Studio,Mid-Market,42000
+UAT,Offline mode not tested yet - app currently requires constant connection.,Fieldstone Realty Partners,Mid-Market,58000
+Email,We'd like to customize which metrics show up on our dashboard.,Northwind Consulting,Mid-Market,36000
+Jira,Add customizable dashboard widgets,Pixel & Co Design,Free Tier,0
+Support,Can I rearrange or hide some of the dashboard cards?,Solo Founder - J. Ramirez,Free Tier,0
+Sales,Customer wants a configurable dashboard as part of the enterprise package.,Greenfield Nonprofit Alliance,Free Tier,0
+Email,We're hitting the API rate limit during our nightly sync job.,Vantage Point Analytics,Mid-Market,64000
+Jira,Increase API rate limits for enterprise tier,Redwood Insurance Brokers,Enterprise,515000
+Support,Getting 429 errors from the API - can our limit be raised?,Millbrook University,Mid-Market,51000
+Sales,Prospect's integration team flagged the current rate limit as too low.,Skyline Hospitality Group,Enterprise,445000
+Email,Compliance is asking for a full audit trail of who changed what.,Nimbus Retail Group,Enterprise,480000
+Jira,Add audit log for account activity,BrightPath Logistics,Enterprise,610000
+Support,Is there a history log showing which user made a specific change?,Orbit Financial Services,Enterprise,725000
+Sales,Regulated-industry prospect requires audit logging before purchase.,Cascade Health Systems,Enterprise,390000
+UAT,No audit trail found during compliance UAT pass - flagged as a gap.,Anchor Manufacturing Co,Mid-Market,85000
+Sales,Customer needs multi-language support for their EU teams.,Lumen Marketing Studio,Mid-Market,42000
+Email,Can the interface be translated into Spanish and French?,Fieldstone Realty Partners,Mid-Market,58000
+Jira,Add i18n / localization support,Northwind Consulting,Mid-Market,36000
+Support,Some of our staff would prefer the app in Portuguese.,Pixel & Co Design,Free Tier,0
+Jira,Invoice approval workflow is missing,Solo Founder - J. Ramirez,Free Tier,0
+Email,We need a multi-step approval process before invoices go out.,Greenfield Nonprofit Alliance,Free Tier,0
+Support,Is there a way to require manager sign-off on invoices over a certain amount?,Vantage Point Analytics,Mid-Market,64000
+Sales,Finance-heavy prospect wants configurable approval chains.,Redwood Insurance Brokers,Enterprise,515000
+Support,"Dashboard is really slow to load, sometimes 10+ seconds.",Millbrook University,Mid-Market,51000
+Email,"Performance has degraded a lot over the past month, especially the home screen.",Skyline Hospitality Group,Enterprise,445000
+Jira,Investigate and improve dashboard load performance,Nimbus Retail Group,Enterprise,480000
+UAT,Load time exceeded 8s during performance testing on large accounts.,BrightPath Logistics,Enterprise,610000
+Support,"Login with Google please, typing passwords every time is annoying.",Orbit Financial Services,Enterprise,725000
+Email,Can we sign in with our Google Workspace account?,Cascade Health Systems,Enterprise,390000
+Jira,Add Google OAuth login option,Anchor Manufacturing Co,Mid-Market,85000
+Email,Can reports be emailed to us automatically every Monday morning?,Lumen Marketing Studio,Mid-Market,42000
+Jira,Add scheduled/recurring report delivery,Fieldstone Realty Partners,Mid-Market,58000
+Support,I have to manually export the same report every week - can it be automated?,Northwind Consulting,Mid-Market,36000
+Sales,Customer wants scheduled reporting as part of onboarding.,Pixel & Co Design,Free Tier,0
+Email,We'd like to receive a webhook whenever a record status changes.,Solo Founder - J. Ramirez,Free Tier,0
+Jira,Add outbound webhooks for status changes,Greenfield Nonprofit Alliance,Free Tier,0
+Support,Does the platform support webhooks for our internal automation?,Vantage Point Analytics,Mid-Market,64000
+Support,I accidentally deleted a field's data and there's no way to undo it.,Redwood Insurance Brokers,Enterprise,515000
+Email,Can we get version history so we can revert accidental edits?,Millbrook University,Mid-Market,51000
+Jira,Add undo / edit history for records,Skyline Hospitality Group,Enterprise,445000
+UAT,No recovery option found after a destructive edit during test pass.,Nimbus Retail Group,Enterprise,480000
+Sales,Reseller partner wants to white-label the platform with their own logo.,BrightPath Logistics,Enterprise,610000
+Email,Can we customize the colors and logo to match our brand?,Orbit Financial Services,Enterprise,725000
+Jira,Add white-label / custom branding support,Cascade Health Systems,Enterprise,390000
+Support,Search only matches exact titles - can it search descriptions too?,Anchor Manufacturing Co,Mid-Market,85000
+Email,"We need more filter options, like filtering by date range and owner together.",Lumen Marketing Studio,Mid-Market,42000
+Jira,Improve search to support multi-field filtering,Fieldstone Realty Partners,Mid-Market,58000
+UAT,Search returned zero results for a partial match during testing.,Northwind Consulting,Mid-Market,36000
+Email,Would like to connect this to Zapier to automate our workflows.,Pixel & Co Design,Free Tier,0
+Jira,Add Zapier integration,Solo Founder - J. Ramirez,Free Tier,0
+Sales,Prospect's ops team specifically asked about Zapier support.,Greenfield Nonprofit Alliance,Free Tier,0
+Support,A visually impaired team member can't navigate the app with a screen reader.,Vantage Point Analytics,Mid-Market,64000
+Email,We need WCAG-compliant accessibility for our public sector contract.,Redwood Insurance Brokers,Enterprise,515000
+Jira,Improve screen reader / keyboard navigation accessibility,Millbrook University,Mid-Market,51000
+UAT,Accessibility audit found multiple screen-reader blockers.,Skyline Hospitality Group,Enterprise,445000
+Support,Password reset email never arrives - had to contact support twice.,Nimbus Retail Group,Enterprise,480000
+Email,Can we get a way to duplicate a project instead of rebuilding from scratch?,BrightPath Logistics,Enterprise,610000
+Jira,Add keyboard shortcuts for common actions,Orbit Financial Services,Enterprise,725000
+Sales,Prospect asked whether there's a public status page for uptime.,Cascade Health Systems,Enterprise,390000
+UAT,Timezone displayed incorrectly for users outside US Eastern during test pass.,Anchor Manufacturing Co,Mid-Market,85000
+Support,Bulk delete would save us hours - right now we remove records one by one.,Lumen Marketing Studio,Mid-Market,42000
+Email,Would like the ability to tag records with custom labels.,Fieldstone Realty Partners,Mid-Market,58000
+Jira,Add tagging/labeling support for records,Northwind Consulting,Mid-Market,36000
+Sales,Customer wants a free trial extension before committing to annual plan.,Pixel & Co Design,Free Tier,0
+Support,Notifications keep arriving twice for the same event.,Solo Founder - J. Ramirez,Free Tier,0
+UAT,Duplicate notification bug reproduced consistently during regression testing.,Greenfield Nonprofit Alliance,Free Tier,0
+Email,Our team needs a shared calendar view of upcoming deadlines.,Vantage Point Analytics,Mid-Market,64000
+Jira,Add calendar view for deadlines/milestones,Redwood Insurance Brokers,Enterprise,515000
+Support,Is there a way to merge two duplicate customer records?,Millbrook University,Mid-Market,51000
+Sales,Enterprise prospect requires a signed SOC 2 report before proceeding.,Skyline Hospitality Group,Enterprise,445000

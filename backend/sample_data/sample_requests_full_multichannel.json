@@ -1,0 +1,737 @@
+[
+  {
+    "source": "Sales",
+    "raw_text": "Enterprise prospect requires a signed SOC 2 report before proceeding.",
+    "customer_name": "Cascade Health Systems",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 390000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Is there a way to merge two duplicate customer records?",
+    "customer_name": "Anchor Manufacturing Co",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 85000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add calendar view for deadlines/milestones",
+    "customer_name": "Lumen Marketing Studio",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 42000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Our team needs a shared calendar view of upcoming deadlines.",
+    "customer_name": "Fieldstone Realty Partners",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 58000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Duplicate notification bug reproduced consistently during regression testing.",
+    "customer_name": "Northwind Consulting",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 36000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Notifications keep arriving twice for the same event.",
+    "customer_name": "Pixel & Co Design",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Customer wants a free trial extension before committing to annual plan.",
+    "customer_name": "Solo Founder - J. Ramirez",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add tagging/labeling support for records",
+    "customer_name": "Greenfield Nonprofit Alliance",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Email",
+    "raw_text": "Would like the ability to tag records with custom labels.",
+    "customer_name": "Vantage Point Analytics",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 64000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Bulk delete would save us hours - right now we remove records one by one.",
+    "customer_name": "Redwood Insurance Brokers",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 515000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Timezone displayed incorrectly for users outside US Eastern during test pass.",
+    "customer_name": "Millbrook University",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 51000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Prospect asked whether there's a public status page for uptime.",
+    "customer_name": "Skyline Hospitality Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 445000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add keyboard shortcuts for common actions",
+    "customer_name": "Nimbus Retail Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 480000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Can we get a way to duplicate a project instead of rebuilding from scratch?",
+    "customer_name": "BrightPath Logistics",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 610000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Password reset email never arrives - had to contact support twice.",
+    "customer_name": "Orbit Financial Services",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 725000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Accessibility audit found multiple screen-reader blockers.",
+    "customer_name": "Cascade Health Systems",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 390000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Improve screen reader / keyboard navigation accessibility",
+    "customer_name": "Anchor Manufacturing Co",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 85000
+  },
+  {
+    "source": "Email",
+    "raw_text": "We need WCAG-compliant accessibility for our public sector contract.",
+    "customer_name": "Lumen Marketing Studio",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 42000
+  },
+  {
+    "source": "Support",
+    "raw_text": "A visually impaired team member can't navigate the app with a screen reader.",
+    "customer_name": "Fieldstone Realty Partners",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 58000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Prospect's ops team specifically asked about Zapier support.",
+    "customer_name": "Northwind Consulting",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 36000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add Zapier integration",
+    "customer_name": "Pixel & Co Design",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Email",
+    "raw_text": "Would like to connect this to Zapier to automate our workflows.",
+    "customer_name": "Solo Founder - J. Ramirez",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Search returned zero results for a partial match during testing.",
+    "customer_name": "Greenfield Nonprofit Alliance",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Improve search to support multi-field filtering",
+    "customer_name": "Vantage Point Analytics",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 64000
+  },
+  {
+    "source": "Email",
+    "raw_text": "We need more filter options, like filtering by date range and owner together.",
+    "customer_name": "Redwood Insurance Brokers",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 515000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Search only matches exact titles - can it search descriptions too?",
+    "customer_name": "Millbrook University",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 51000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add white-label / custom branding support",
+    "customer_name": "Skyline Hospitality Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 445000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Can we customize the colors and logo to match our brand?",
+    "customer_name": "Nimbus Retail Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 480000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Reseller partner wants to white-label the platform with their own logo.",
+    "customer_name": "BrightPath Logistics",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 610000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "No recovery option found after a destructive edit during test pass.",
+    "customer_name": "Orbit Financial Services",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 725000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add undo / edit history for records",
+    "customer_name": "Cascade Health Systems",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 390000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Can we get version history so we can revert accidental edits?",
+    "customer_name": "Anchor Manufacturing Co",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 85000
+  },
+  {
+    "source": "Support",
+    "raw_text": "I accidentally deleted a field's data and there's no way to undo it.",
+    "customer_name": "Lumen Marketing Studio",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 42000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Does the platform support webhooks for our internal automation?",
+    "customer_name": "Fieldstone Realty Partners",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 58000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add outbound webhooks for status changes",
+    "customer_name": "Northwind Consulting",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 36000
+  },
+  {
+    "source": "Email",
+    "raw_text": "We'd like to receive a webhook whenever a record status changes.",
+    "customer_name": "Pixel & Co Design",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Customer wants scheduled reporting as part of onboarding.",
+    "customer_name": "Solo Founder - J. Ramirez",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Support",
+    "raw_text": "I have to manually export the same report every week - can it be automated?",
+    "customer_name": "Greenfield Nonprofit Alliance",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add scheduled/recurring report delivery",
+    "customer_name": "Vantage Point Analytics",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 64000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Can reports be emailed to us automatically every Monday morning?",
+    "customer_name": "Redwood Insurance Brokers",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 515000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add Google OAuth login option",
+    "customer_name": "Millbrook University",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 51000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Can we sign in with our Google Workspace account?",
+    "customer_name": "Skyline Hospitality Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 445000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Login with Google please, typing passwords every time is annoying.",
+    "customer_name": "Nimbus Retail Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 480000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Load time exceeded 8s during performance testing on large accounts.",
+    "customer_name": "BrightPath Logistics",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 610000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Investigate and improve dashboard load performance",
+    "customer_name": "Orbit Financial Services",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 725000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Performance has degraded a lot over the past month, especially the home screen.",
+    "customer_name": "Cascade Health Systems",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 390000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Dashboard is really slow to load, sometimes 10+ seconds.",
+    "customer_name": "Anchor Manufacturing Co",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 85000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Finance-heavy prospect wants configurable approval chains.",
+    "customer_name": "Lumen Marketing Studio",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 42000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Is there a way to require manager sign-off on invoices over a certain amount?",
+    "customer_name": "Fieldstone Realty Partners",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 58000
+  },
+  {
+    "source": "Email",
+    "raw_text": "We need a multi-step approval process before invoices go out.",
+    "customer_name": "Northwind Consulting",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 36000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Invoice approval workflow is missing",
+    "customer_name": "Pixel & Co Design",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Support",
+    "raw_text": "Some of our staff would prefer the app in Portuguese.",
+    "customer_name": "Solo Founder - J. Ramirez",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add i18n / localization support",
+    "customer_name": "Greenfield Nonprofit Alliance",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Email",
+    "raw_text": "Can the interface be translated into Spanish and French?",
+    "customer_name": "Vantage Point Analytics",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 64000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Customer needs multi-language support for their EU teams.",
+    "customer_name": "Redwood Insurance Brokers",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 515000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "No audit trail found during compliance UAT pass - flagged as a gap.",
+    "customer_name": "Millbrook University",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 51000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Regulated-industry prospect requires audit logging before purchase.",
+    "customer_name": "Skyline Hospitality Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 445000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Is there a history log showing which user made a specific change?",
+    "customer_name": "Nimbus Retail Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 480000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add audit log for account activity",
+    "customer_name": "BrightPath Logistics",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 610000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Compliance is asking for a full audit trail of who changed what.",
+    "customer_name": "Orbit Financial Services",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 725000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Prospect's integration team flagged the current rate limit as too low.",
+    "customer_name": "Cascade Health Systems",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 390000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Getting 429 errors from the API - can our limit be raised?",
+    "customer_name": "Anchor Manufacturing Co",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 85000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Increase API rate limits for enterprise tier",
+    "customer_name": "Lumen Marketing Studio",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 42000
+  },
+  {
+    "source": "Email",
+    "raw_text": "We're hitting the API rate limit during our nightly sync job.",
+    "customer_name": "Fieldstone Realty Partners",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 58000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Customer wants a configurable dashboard as part of the enterprise package.",
+    "customer_name": "Northwind Consulting",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 36000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Can I rearrange or hide some of the dashboard cards?",
+    "customer_name": "Pixel & Co Design",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add customizable dashboard widgets",
+    "customer_name": "Solo Founder - J. Ramirez",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Email",
+    "raw_text": "We'd like to customize which metrics show up on our dashboard.",
+    "customer_name": "Greenfield Nonprofit Alliance",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Offline mode not tested yet - app currently requires constant connection.",
+    "customer_name": "Vantage Point Analytics",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 64000
+  },
+  {
+    "source": "Support",
+    "raw_text": "The app crashes with no signal - can it work offline and sync later?",
+    "customer_name": "Redwood Insurance Brokers",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 515000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Support offline mode on mobile",
+    "customer_name": "Millbrook University",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 51000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Field staff lose connectivity on-site, need offline mode for the mobile app.",
+    "customer_name": "Skyline Hospitality Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 445000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Prospect uses Slack heavily and wants native notifications.",
+    "customer_name": "Nimbus Retail Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 480000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Is there a way to get notified in Slack instead of just email?",
+    "customer_name": "BrightPath Logistics",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 610000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add Slack integration for notifications",
+    "customer_name": "Orbit Financial Services",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 725000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Would love a Slack alert whenever a task is assigned to me.",
+    "customer_name": "Cascade Health Systems",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 390000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Permission testing revealed all users currently have admin-level access.",
+    "customer_name": "Anchor Manufacturing Co",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 85000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Customer needs custom roles per department before signing.",
+    "customer_name": "Lumen Marketing Studio",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 42000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Can I give some users view-only access instead of full edit rights?",
+    "customer_name": "Fieldstone Realty Partners",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 58000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add granular role-based permissions",
+    "customer_name": "Northwind Consulting",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 36000
+  },
+  {
+    "source": "Email",
+    "raw_text": "We need to limit what junior staff can see and edit.",
+    "customer_name": "Pixel & Co Design",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Enterprise prospect flagged 2FA as a blocker in security review.",
+    "customer_name": "Solo Founder - J. Ramirez",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Support",
+    "raw_text": "Is there an option to add an extra login step for security?",
+    "customer_name": "Greenfield Nonprofit Alliance",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Implement two-factor authentication (2FA)",
+    "customer_name": "Vantage Point Analytics",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 64000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Our compliance policy requires 2FA on all accounts.",
+    "customer_name": "Redwood Insurance Brokers",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 515000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Bulk import failed silently on a 500-row file during testing.",
+    "customer_name": "Millbrook University",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 51000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Uploading one record at a time is painful, can we import a CSV instead?",
+    "customer_name": "Skyline Hospitality Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 445000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add bulk CSV import for records",
+    "customer_name": "Nimbus Retail Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 480000
+  },
+  {
+    "source": "Email",
+    "raw_text": "We have 3,000 records in a spreadsheet - is there a bulk import option?",
+    "customer_name": "BrightPath Logistics",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 610000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Save report as PDF - not currently available in the export menu.",
+    "customer_name": "Orbit Financial Services",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 725000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Customer wants to generate a PDF version to share with stakeholders.",
+    "customer_name": "Cascade Health Systems",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 390000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Can we download our report as a PDF instead of just viewing it online?",
+    "customer_name": "Anchor Manufacturing Co",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 85000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Export reports to PDF",
+    "customer_name": "Lumen Marketing Studio",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 42000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Need to export our monthly report as a PDF for the board meeting.",
+    "customer_name": "Fieldstone Realty Partners",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 58000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "Dark theme required for accessibility testing pass.",
+    "customer_name": "Northwind Consulting",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 36000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Customer requested a black UI option during the demo.",
+    "customer_name": "Pixel & Co Design",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Support",
+    "raw_text": "Dashboard is too bright, any way to switch to a dark theme?",
+    "customer_name": "Solo Founder - J. Ramirez",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Please add night theme",
+    "customer_name": "Greenfield Nonprofit Alliance",
+    "account_tier": "Free Tier",
+    "annual_contract_value": 0
+  },
+  {
+    "source": "Email",
+    "raw_text": "Need dark mode ASAP, the white screen is brutal at night.",
+    "customer_name": "Vantage Point Analytics",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 64000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Is there a way to log in with our company's identity provider?",
+    "customer_name": "Redwood Insurance Brokers",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 515000
+  },
+  {
+    "source": "UAT",
+    "raw_text": "SSO login flow is missing - testers had to use email/password workaround.",
+    "customer_name": "Millbrook University",
+    "account_tier": "Mid-Market",
+    "annual_contract_value": 51000
+  },
+  {
+    "source": "Support",
+    "raw_text": "Can we set up single sign-on so employees stop using separate passwords?",
+    "customer_name": "Skyline Hospitality Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 445000
+  },
+  {
+    "source": "Jira",
+    "raw_text": "Add SAML SSO support",
+    "customer_name": "Nimbus Retail Group",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 480000
+  },
+  {
+    "source": "Sales",
+    "raw_text": "Prospect says SSO with Okta is a hard requirement to close the deal.",
+    "customer_name": "BrightPath Logistics",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 610000
+  },
+  {
+    "source": "Email",
+    "raw_text": "Our security team requires SAML-based SSO before we can roll this out company-wide.",
+    "customer_name": "Orbit Financial Services",
+    "account_tier": "Enterprise",
+    "annual_contract_value": 725000
+  }
+]

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import Complexity, Customer, Feature, RawRequest, Roadmap, RoadmapItem, Status
+from app.models import Complexity, Customer, Feature, PipelineRun, RawRequest, Roadmap, RoadmapItem, Status
 from app.schemas import DashboardSummary, RecommendedFeature
 
 router = APIRouter(prefix="/api/dashboard", tags=["dashboard"])
@@ -69,6 +69,13 @@ def get_dashboard_summary(db: Session = Depends(get_db)):
                 for item in items
             ]
 
+    # PipelineRun is a separate, append-only log written unconditionally at the
+    # end of every run (even a zero-request run) - unlike Roadmap, which is
+    # wiped and recreated only when there's something schedulable. Using
+    # Roadmap.created_at here caused "last run" to intermittently show as
+    # unknown whenever the latest run didn't produce a fresh roadmap.
+    latest_pipeline_run = db.query(PipelineRun).order_by(PipelineRun.run_at.desc()).first()
+
     return DashboardSummary(
         total_requests=total_requests,
         unique_features=unique_features,
@@ -78,6 +85,6 @@ def get_dashboard_summary(db: Session = Depends(get_db)):
         low_effort_high_value_features=low_effort_high_value_features,
         enterprise_requests=enterprise_requests,
         recommended_next_sprint=recommended_next_sprint,
-        last_run_at=latest_roadmap.created_at if latest_roadmap else None,
-        roadmap_summary=latest_roadmap.summary if latest_roadmap else None,
+        last_run_at=latest_pipeline_run.run_at if latest_pipeline_run else None,
+        roadmap_summary=latest_pipeline_run.roadmap_summary if latest_pipeline_run else None,
     )
