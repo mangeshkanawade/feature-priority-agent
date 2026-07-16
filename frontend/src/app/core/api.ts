@@ -5,8 +5,6 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
   AdoConnectInput,
-  AuthResponse,
-  AuthUser,
   CustomerCreateInput,
   CustomerDetail,
   CustomerUpdateInput,
@@ -17,13 +15,11 @@ import {
   HealthStatus,
   IntegrationOut,
   JiraConnectInput,
-  LoginInput,
   ManualRequestInput,
   PipelineRunDetail,
   PipelineRunResult,
   PipelineRunSummary,
   RawRequest,
-  RegisterInput,
   Roadmap,
   SyncResult,
 } from './models';
@@ -37,18 +33,6 @@ export class Api {
 
   getHealth(): Observable<HealthStatus> {
     return this.http.get<HealthStatus>(`${this.baseUrl}/health`);
-  }
-
-  login(payload: LoginInput): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/auth/login`, payload);
-  }
-
-  register(payload: RegisterInput): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/auth/register`, payload);
-  }
-
-  getCurrentUser(): Observable<AuthUser> {
-    return this.http.get<AuthUser>(`${this.baseUrl}/auth/me`);
   }
 
   listRequests(): Observable<RawRequest[]> {
@@ -142,10 +126,6 @@ export class Api {
 
   updateCustomer(id: number, payload: CustomerUpdateInput): Observable<CustomerDetail> {
     return this.http.patch<CustomerDetail>(`${this.baseUrl}/customers/${id}`, payload);
-  }
-
-  clearAllData(): Observable<{ status: string }> {
-    return this.http.post<{ status: string }>(`${this.baseUrl}/admin/clear-all-data`, {});
   }
 
   createCustomer(payload: CustomerCreateInput): Observable<CustomerDetail> {

@@ -1,7 +1,6 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
-import { AuthService } from './core/auth';
 import { connectionStateDotClasses } from './core/badges';
 import { ConfirmDialogHost } from './core/confirm-dialog-host';
 import { ModalHost } from './core/modal-host';
@@ -18,7 +17,6 @@ import { Help } from './features/help/help';
 })
 export class App {
   protected readonly themeService = inject(ThemeService);
-  protected readonly authService = inject(AuthService);
   protected readonly modal = inject(ModalService);
   protected readonly systemStatus = inject(SystemStatusService);
   protected readonly connectionStateDotClasses = connectionStateDotClasses;
@@ -26,11 +24,34 @@ export class App {
   protected readonly HelpContent = Help;
   protected readonly AboutContent = About;
 
+  protected readonly mobileMenuOpen = signal(false);
+
+  constructor() {
+    // Close the mobile menu automatically on any navigation - otherwise it
+    // stays open over the newly-routed page after tapping a nav link.
+    inject(Router)
+      .events.subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          this.mobileMenuOpen.set(false);
+        }
+      });
+  }
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((v) => !v);
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
+
   openHelp(): void {
+    this.closeMobileMenu();
     this.modal.open(this.HelpContent, 'Help');
   }
 
   openAbout(): void {
+    this.closeMobileMenu();
     this.modal.open(this.AboutContent, 'About this Agent');
   }
 }

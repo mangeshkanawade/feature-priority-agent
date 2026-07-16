@@ -3,6 +3,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.dependencies import enforce_rate_limit
 from app.models import Feature, Status, utcnow
 from app.schemas import FeatureDetailOut, FeatureOut, FeatureStatusUpdate, PipelineRunResult
 from app.services import export as export_service
@@ -16,7 +17,7 @@ def list_features(db: Session = Depends(get_db)):
     return db.query(Feature).order_by(Feature.priority_score.desc().nulls_last()).all()
 
 
-@router.post("/run-pipeline", response_model=PipelineRunResult)
+@router.post("/run-pipeline", response_model=PipelineRunResult, dependencies=[Depends(enforce_rate_limit)])
 def trigger_pipeline(db: Session = Depends(get_db)):
     """Steps 3-10: consolidate, categorize, assess impact/effort, score, recommend, and
     build the roadmap from whatever raw requests currently exist."""

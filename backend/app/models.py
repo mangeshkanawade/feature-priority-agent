@@ -189,3 +189,16 @@ class PipelineRun(Base):
     features_processed: Mapped[int] = mapped_column(Integer, default=0)
     roadmap_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
     feature_snapshot: Mapped[list | None] = mapped_column(JSON, nullable=True)
+
+
+class RateLimitEntry(Base):
+    """One row per pipeline-run attempt, keyed by client IP - public-demo
+    abuse prevention now that the app has no login. Insert-then-count rather
+    than a single mutable counter row, since Vercel's serverless functions
+    are concurrent/NullPool (no shared memory, no safe read-modify-write)."""
+
+    __tablename__ = "rate_limit_entries"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ip_address: Mapped[str] = mapped_column(String(64), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

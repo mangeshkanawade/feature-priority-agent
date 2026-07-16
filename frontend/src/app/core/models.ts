@@ -111,29 +111,6 @@ export interface PipelineRunResult {
   features: Feature[];
 }
 
-export interface AuthUser {
-  id: number;
-  email: string;
-  full_name: string | null;
-}
-
-export interface AuthResponse {
-  access_token: string;
-  token_type: string;
-  user: AuthUser;
-}
-
-export interface LoginInput {
-  email: string;
-  password: string;
-}
-
-export interface RegisterInput {
-  email: string;
-  password: string;
-  full_name: string;
-}
-
 export interface CustomerUpdateInput {
   name?: string;
   account_tier?: string;

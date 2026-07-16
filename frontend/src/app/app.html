@@ -1,5 +1,4 @@
-@if (authService.isAuthenticated()) {
-  <div class="min-h-screen bg-slate-50 dark:bg-slate-950">
+<div class="min-h-screen bg-slate-50 dark:bg-slate-950">
     <header
       class="sticky top-0 z-10 border-b border-slate-200/80 bg-white/80 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/80"
     >
@@ -9,7 +8,7 @@
           <span class="font-semibold tracking-tight text-slate-900 dark:text-white">RoadmapIQ<span class="text-indigo-500">.io</span></span>
         </div>
 
-        <nav class="flex items-center gap-1 rounded-full bg-slate-100 p-1 dark:bg-slate-800/70">
+        <nav class="hidden items-center gap-1 rounded-full bg-slate-100 p-1 dark:bg-slate-800/70 lg:flex">
           <a
             routerLink="/dashboard"
             routerLinkActive="bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
@@ -36,19 +35,13 @@
           >
         </nav>
 
-        <div class="flex items-center gap-3">
+        <div class="hidden items-center gap-3 lg:flex">
           <div class="flex items-center gap-1 rounded-full bg-slate-100 p-1 dark:bg-slate-800/70">
             <a
               routerLink="/history"
               routerLinkActive="bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
               class="rounded-full px-3 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               >History</a
-            >
-            <a
-              routerLink="/settings"
-              routerLinkActive="bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white"
-              class="rounded-full px-3 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-              >Settings</a
             >
             <button
               type="button"
@@ -108,34 +101,128 @@
               </svg>
             }
           </button>
+        </div>
+
+        <!-- Mobile-only controls: theme toggle + hamburger. Everything else
+             (nav links, History/Help/About, status pill) lives in the
+             slide-down panel below, opened by the hamburger. -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            (click)="themeService.toggle()"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          >
+            @if (themeService.theme() === 'dark') {
+              <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+                <path
+                  d="M12 3v1.5M12 19.5V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.5M19.5 12H21M4.9 19.1 6 18M18 6l1.1-1.1M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+                <path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z" fill="currentColor" />
+              </svg>
+            }
+          </button>
 
           <button
             type="button"
-            (click)="authService.logout()"
-            aria-label="Log out"
+            (click)="toggleMobileMenu()"
+            [attr.aria-expanded]="mobileMenuOpen()"
+            aria-label="Toggle menu"
             class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
           >
-            <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
-              <path
-                d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            @if (mobileMenuOpen()) {
+              <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            }
           </button>
         </div>
       </div>
+
+      @if (mobileMenuOpen()) {
+        <div class="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900 lg:hidden">
+          <nav class="flex flex-col gap-1">
+            <a
+              routerLink="/dashboard"
+              routerLinkActive="bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white"
+              class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+              >Dashboard</a
+            >
+            <a
+              routerLink="/backlog"
+              routerLinkActive="bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white"
+              class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+              >Backlog</a
+            >
+            <a
+              routerLink="/roadmap"
+              routerLinkActive="bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white"
+              class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+              >Roadmap</a
+            >
+            <a
+              routerLink="/customers"
+              routerLinkActive="bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white"
+              class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+              >Customers</a
+            >
+            <a
+              routerLink="/history"
+              routerLinkActive="bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white"
+              class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+              >History</a
+            >
+          </nav>
+
+          <div class="mt-2 flex gap-1 border-t border-slate-100 pt-2 dark:border-slate-800">
+            <button
+              type="button"
+              (click)="openHelp()"
+              class="flex-1 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+            >
+              Help
+            </button>
+            <button
+              type="button"
+              (click)="openAbout()"
+              class="flex-1 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60"
+            >
+              About
+            </button>
+          </div>
+
+          <button
+            type="button"
+            (click)="systemStatus.check()"
+            class="mt-2 flex w-full items-center justify-center gap-3 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
+          >
+            <span class="flex items-center gap-1" title="Backend API">
+              <span class="h-2 w-2 rounded-full" [class]="connectionStateDotClasses(systemStatus.apiStatus())"></span>
+              API
+            </span>
+            <span class="flex items-center gap-1" title="Anthropic (Claude) connection">
+              <span class="h-2 w-2 rounded-full" [class]="connectionStateDotClasses(systemStatus.anthropicStatus())"></span>
+              Claude
+            </span>
+          </button>
+        </div>
+      }
     </header>
 
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
       <router-outlet />
     </main>
   </div>
-} @else {
-  <router-outlet />
-}
 
 <app-modal-host />
 <app-confirm-dialog-host />

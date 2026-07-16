@@ -3,12 +3,11 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { Api } from '../../core/api';
-import { AuthService } from '../../core/auth';
 import { categoryClasses, scoreTextClasses } from '../../core/badges';
-import { ConfirmDialogService } from '../../core/confirm-dialog';
 import { LoadingPanel } from '../../core/loading-panel';
 import { DashboardSummary, Feature } from '../../core/models';
 import { Spinner } from '../../core/spinner';
+import { SystemStatusService } from '../../core/system-status';
 import { QuadrantChart } from './quadrant-chart';
 
 const PITCH_DISMISSED_KEY = 'feature-priority-agent:pitch-dismissed';
@@ -29,14 +28,7 @@ const PIPELINE_STEPS = [
 export class Dashboard {
   private readonly api = inject(Api);
   private readonly router = inject(Router);
-  private readonly auth = inject(AuthService);
-  private readonly confirmDialog = inject(ConfirmDialogService);
-
-  readonly greetingName = computed(() => {
-    const user = this.auth.currentUser();
-    if (!user) return '';
-    return user.full_name?.split(' ')[0] || user.email;
-  });
+  protected readonly systemStatus = inject(SystemStatusService);
 
   readonly summary = signal<DashboardSummary | null>(null);
   readonly loadingSummary = signal(true);
@@ -228,23 +220,6 @@ export class Dashboard {
         this.failAction(err);
       },
     });
-  }
-
-  async clearAllData(): Promise<void> {
-    const confirmed = await this.confirmDialog.confirm({
-      title: 'Clear all data?',
-      message: 'This will permanently delete all requests, features, customers, and roadmaps. This cannot be undone.',
-      confirmText: 'Clear All Data',
-      danger: true,
-    });
-    if (!confirmed) return;
-
-    this.runAction('Clearing all data...', () =>
-      this.api.clearAllData().subscribe({
-        next: () => this.finishAction('All data cleared.'),
-        error: (err) => this.failAction(err),
-      }),
-    );
   }
 
   private stopPipelineTimer(): void {
