@@ -6,14 +6,6 @@
     </p>
   </div>
 
-  @if (systemStatus.anthropicStatus() === 'error') {
-    <div
-      class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
-    >
-      Claude API is currently unavailable - you're viewing data from the last successful pipeline run.
-    </div>
-  }
-
   @if (!pitchDismissed()) {
     <div
       class="relative rounded-xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white px-4 py-3 dark:border-violet-500/20 dark:from-violet-500/10 dark:to-slate-900"

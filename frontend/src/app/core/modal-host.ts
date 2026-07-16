@@ -1,5 +1,5 @@
 import { NgComponentOutlet } from '@angular/common';
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, effect, inject } from '@angular/core';
 
 import { ModalService } from './modal';
 
@@ -10,6 +10,15 @@ import { ModalService } from './modal';
 })
 export class ModalHost {
   protected readonly modal = inject(ModalService);
+
+  constructor() {
+    // The modal is a full-page takeover - without this, the page behind it
+    // keeps its own scrollbar/scroll position, which reads as a second,
+    // conflicting scroll region under the modal's own.
+    effect(() => {
+      document.body.style.overflow = this.modal.isOpen() ? 'hidden' : '';
+    });
+  }
 
   @HostListener('window:keydown.escape')
   onEscape(): void {

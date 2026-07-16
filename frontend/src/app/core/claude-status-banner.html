@@ -1,0 +1,22 @@
+@if (systemStatus.anthropicStatus() === 'error') {
+  <div
+    class="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
+  >
+    <svg viewBox="0 0 24 24" fill="none" class="mt-0.5 h-4.5 w-4.5 shrink-0">
+      <path
+        d="M12 9v4.5M12 16.5v.01M10.3 3.9 2.6 17a1.7 1.7 0 0 0 1.5 2.5h15.8a1.7 1.7 0 0 0 1.5-2.5L13.7 3.9a1.7 1.7 0 0 0-3.4 0Z"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span>
+      <span class="font-medium">Claude is temporarily unavailable.</span>
+      You're seeing data from the last successful pipeline run - check
+      <span class="font-medium">Backlog</span>, <span class="font-medium">Roadmap</span>, or
+      <span class="font-medium">History</span> for what it produced. New pipeline runs will work again once the
+      connection is restored.
+    </span>
+  </div>
+}

@@ -7,7 +7,6 @@ import { categoryClasses, scoreTextClasses } from '../../core/badges';
 import { LoadingPanel } from '../../core/loading-panel';
 import { DashboardSummary, Feature } from '../../core/models';
 import { Spinner } from '../../core/spinner';
-import { SystemStatusService } from '../../core/system-status';
 import { QuadrantChart } from './quadrant-chart';
 
 const PITCH_DISMISSED_KEY = 'feature-priority-agent:pitch-dismissed';
@@ -28,7 +27,6 @@ const PIPELINE_STEPS = [
 export class Dashboard {
   private readonly api = inject(Api);
   private readonly router = inject(Router);
-  protected readonly systemStatus = inject(SystemStatusService);
 
   readonly summary = signal<DashboardSummary | null>(null);
   readonly loadingSummary = signal(true);

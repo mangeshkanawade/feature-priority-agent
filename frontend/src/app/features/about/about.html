@@ -1,4 +1,4 @@
-<div class="space-y-6">
+<div class="space-y-5">
   <div>
     <h1 class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">About this Agent</h1>
     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -7,8 +7,21 @@
   </div>
 
   <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">The problem</h2>
-    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+    <div class="flex items-center gap-3">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500 text-white">
+        <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+          <path
+            d="M12 9v4.5M12 16.5v.01M10.3 3.9 2.6 17a1.7 1.7 0 0 0 1.5 2.5h15.8a1.7 1.7 0 0 0 1.5-2.5L13.7 3.9a1.7 1.7 0 0 0-3.4 0Z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <h2 class="text-sm font-semibold text-slate-900 dark:text-white">The problem</h2>
+    </div>
+    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
       Feature requests arrive scattered across email, Jira, support tickets, sales calls, and UAT feedback - often
       describing the same underlying need in completely different words. An estimated 80% of that feedback is never
       systematically analyzed before it could shape the roadmap, so Product Owners and PMs end up prioritizing from
@@ -17,18 +30,25 @@
   </div>
 
   <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">How this agent helps - and saves time</h2>
-    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+    <div class="flex items-center gap-3">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
+        <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+          <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor" />
+        </svg>
+      </span>
+      <h2 class="text-sm font-semibold text-slate-900 dark:text-white">How this agent helps - and saves time</h2>
+    </div>
+    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
       Instead of a PM manually reading every raw request, grouping duplicates by hand, and guessing at priority, Claude
       does that consolidation and first-pass scoring automatically:
     </p>
     <div class="mt-3 grid gap-3 sm:grid-cols-2">
-      <div class="rounded-lg border border-violet-100 bg-violet-50/60 p-3 dark:border-violet-500/20 dark:bg-violet-500/10">
-        <p class="text-lg font-semibold text-violet-700 dark:text-violet-400">+15%</p>
+      <div class="rounded-lg border border-emerald-100 bg-emerald-50/60 p-3 dark:border-emerald-500/20 dark:bg-emerald-500/10">
+        <p class="text-lg font-semibold text-emerald-700 dark:text-emerald-400">+15%</p>
         <p class="text-xs text-slate-600 dark:text-slate-300">conversion lift from AI-assisted roadmap reprioritization (case study)</p>
       </div>
-      <div class="rounded-lg border border-violet-100 bg-violet-50/60 p-3 dark:border-violet-500/20 dark:bg-violet-500/10">
-        <p class="text-lg font-semibold text-violet-700 dark:text-violet-400">25-30%</p>
+      <div class="rounded-lg border border-emerald-100 bg-emerald-50/60 p-3 dark:border-emerald-500/20 dark:bg-emerald-500/10">
+        <p class="text-lg font-semibold text-emerald-700 dark:text-emerald-400">25-30%</p>
         <p class="text-xs text-slate-600 dark:text-slate-300">efficiency gain from AI adoption in product prioritization (industry research)</p>
       </div>
     </div>
@@ -39,8 +59,15 @@
   </div>
 
   <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">How the priority score is calculated</h2>
-    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+    <div class="flex items-center gap-3">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-500 text-white">
+        <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+          <path d="M4 19V9m6 10V5m6 14v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <h2 class="text-sm font-semibold text-slate-900 dark:text-white">How the priority score is calculated</h2>
+    </div>
+    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
       Every feature's score is a weighted formula over five factors - kept as plain, auditable arithmetic (not an LLM
       guess) so every score is reproducible and explainable. Claude supplies the business-impact, sentiment, and
       complexity inputs; the weighting itself is fixed code.
@@ -59,8 +86,21 @@
   </div>
 
   <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-    <h2 class="text-sm font-semibold text-slate-900 dark:text-white">How customer impact is measured</h2>
-    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+    <div class="flex items-center gap-3">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white">
+        <svg viewBox="0 0 24 24" fill="none" class="h-4.5 w-4.5">
+          <path
+            d="M12 2C7 2 5 6 5 10c0 4.5 3 6.5 3 9h8c0-2.5 3-4.5 3-9 0-4-2-8-7-8Z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </span>
+      <h2 class="text-sm font-semibold text-slate-900 dark:text-white">How customer impact is measured</h2>
+    </div>
+    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
       Every raw request can be tied to a customer with an account tier (Enterprise, Mid-Market, Free Tier) and an
       annual contract value. When requests are consolidated into a feature, the agent sums the ACV of every distinct
       customer behind it and counts how many are Enterprise accounts - so a feature asked for once by a $500K

@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { connectionStateDotClasses } from './core/badges';
+import { ClaudeStatusBanner } from './core/claude-status-banner';
 import { ConfirmDialogHost } from './core/confirm-dialog-host';
 import { ModalHost } from './core/modal-host';
 import { ModalService } from './core/modal';
@@ -12,7 +13,7 @@ import { Help } from './features/help/help';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ModalHost, ConfirmDialogHost],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ModalHost, ConfirmDialogHost, ClaudeStatusBanner],
   templateUrl: './app.html',
 })
 export class App {
